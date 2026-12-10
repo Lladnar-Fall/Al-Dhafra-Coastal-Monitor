@@ -1,0 +1,169 @@
+{
+  "generated_at": "2026-12-08T18:27:36+00:00",
+  "window": {
+    "start": "2022-07-01",
+    "end": "2022-10-01"
+  },
+  "mode_requested": "historical",
+  "sites": {
+    "mirfa": {
+      "id": "mirfa",
+      "name": "Mirfa Coast",
+      "role": "monitored",
+      "lat": 24.142,
+      "lon": 53.48,
+      "note": null,
+      "clear_dates_in_window": 13,
+      "data_mode": "historical",
+      "data_mode_note": "Historical demonstration: a real observation from 18 Sep 2022, reprocessed to show how the screening works. Not current conditions.",
+      "observed_at": "2022-09-18",
+      "age_days": 1542,
+      "status": "normal",
+      "status_reason": "within_normal_range",
+      "headline": "No unusual signal",
+      "explanation": "Water colour in the latest clear image is within the range this coast normally shows at this time of year.",
+      "action": "No action needed. The area is screened again as new clear imagery becomes available.",
+      "image": "img/mirfa_2022-09-18.png",
+      "diagnostics": {
+        "sigma": -1.6,
+        "ndci_mean": -0.0405,
+        "ndci_p95": 0.0411,
+        "frac_above_0.10": 0.0149,
+        "water_px": 534722,
+        "reliability": {
+          "dark_water": false,
+          "broad_field": false,
+          "smooth_field": true,
+          "reliable": false,
+          "reasons": [
+            "smooth_field"
+          ]
+        },
+        "hot_pixels": 7981,
+        "seasonal_mean": 0.0056,
+        "noise_floor_std": 0.0288,
+        "baseline_file": "b2022.json",
+        "tiles": [
+          "39QYG"
+        ],
+        "items": [
+          "S2A_39QYG_20220918_0_L2A"
+        ]
+      }
+    },
+    "shuweihat": {
+      "id": "shuweihat",
+      "name": "Shuweihat Coast",
+      "role": "monitored",
+      "lat": 24.161,
+      "lon": 52.569,
+      "note": null,
+      "clear_dates_in_window": 12,
+      "data_mode": "historical",
+      "data_mode_note": "Historical demonstration: a real observation from 18 Sep 2022, reprocessed to show how the screening works. Not current conditions.",
+      "observed_at": "2022-09-18",
+      "age_days": 1542,
+      "status": "normal",
+      "status_reason": "within_normal_range",
+      "headline": "No unusual signal",
+      "explanation": "Water colour in the latest clear image is within the range this coast normally shows at this time of year.",
+      "action": "No action needed. The area is screened again as new clear imagery becomes available.",
+      "image": "img/shuweihat_2022-09-18.png",
+      "diagnostics": {
+        "sigma": -0.91,
+        "ndci_mean": -0.0512,
+        "ndci_p95": 0.0267,
+        "frac_above_0.10": 0.0095,
+        "water_px": 207521,
+        "reliability": {
+          "dark_water": false,
+          "broad_field": false,
+          "smooth_field": false,
+          "reliable": true,
+          "reasons": []
+        },
+        "hot_pixels": 1981,
+        "seasonal_mean": -0.0147,
+        "noise_floor_std": 0.0403,
+        "baseline_file": "b2022.json",
+        "tiles": [
+          "39QXG"
+        ],
+        "items": [
+          "S2A_39QXG_20220918_0_L2A"
+        ]
+      }
+    },
+    "mussafah": {
+      "id": "mussafah",
+      "name": "Mussafah South Channel",
+      "role": "validation",
+      "lat": 24.31,
+      "lon": 54.483,
+      "note": "Demonstration AOI over the dredged channel, not an official EAD boundary. EAD's nearest station is Stn-2.",
+      "clear_dates_in_window": 27,
+      "data_mode": "historical",
+      "data_mode_note": "Historical demonstration: a real observation from 18 Sep 2022, reprocessed to show how the screening works. Not current conditions.",
+      "observed_at": "2022-09-18",
+      "age_days": 1542,
+      "status": "review",
+      "status_reason": "elevated_but_unreliable",
+      "headline": "Needs a closer look",
+      "explanation": "The image shows an unusual colour pattern, but it is broad, smooth or faint, which is also what haze, shallow water and sediment look like. That is not reliable enough to treat as an unusual water condition.",
+      "action": "Review the image against local conditions, and arrange a water sample if the area is accessible.",
+      "image": "img/mussafah_2022-09-18.png",
+      "diagnostics": {
+        "sigma": 2.14,
+        "ndci_mean": 0.1479,
+        "ndci_p95": 0.5718,
+        "frac_above_0.10": 0.3597,
+        "water_px": 10998,
+        "reliability": {
+          "dark_water": true,
+          "broad_field": true,
+          "smooth_field": false,
+          "reliable": false,
+          "reasons": [
+            "dark_water",
+            "broad_field"
+          ]
+        },
+        "hot_pixels": 3956,
+        "seasonal_mean": 0.0648,
+        "noise_floor_std": 0.0388,
+        "baseline_file": "msc2022.json",
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "items": [
+          "S2A_40RBN_20220918_0_L2A",
+          "S2A_39RZH_20220918_0_L2A",
+          "S2A_39QZG_20220918_0_L2A",
+          "S2A_40QBM_20220918_0_L2A"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "monitored_total": 2,
+    "monitored_status": {
+      "normal": 2,
+      "review": 0,
+      "high": 0,
+      "insufficient": 0
+    },
+    "attention": [
+      "mussafah"
+    ],
+    "historical": [
+      "mirfa",
+      "shuweihat",
+      "mussafah"
+    ],
+    "unavailable": [],
+    "latest_observation": "2022-09-18"
+  }
+}

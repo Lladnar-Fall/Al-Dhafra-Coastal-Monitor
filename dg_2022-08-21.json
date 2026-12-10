@@ -1,0 +1,26 @@
+{
+  "mussafah": {
+    "date": "2022-08-21",
+    "hot_pixels": 6283,
+    "hot_share_of_water": 0.558,
+    "ndci_mean_hot": 0.2109,
+    "ndti_median_hot": -0.2026,
+    "red_reflectance_median_hot": 0.0199,
+    "ndvi_median_hot": -0.1118,
+    "share_low_turbidity": 1.0,
+    "share_high_turbidity": 0.0,
+    "gradient_ratio_vs_water": 1.16,
+    "reliability": {
+      "dark_water": true,
+      "broad_field": true,
+      "smooth_field": true,
+      "reliable": false,
+      "reasons": [
+        "dark_water",
+        "broad_field",
+        "smooth_field"
+      ]
+    },
+    "png": "dg_2022-08-21_mussafah.png"
+  }
+}

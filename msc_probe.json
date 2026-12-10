@@ -1,0 +1,17 @@
+{
+  "mussafah": {
+    "date": "2022-09-23",
+    "tiles": [
+      "39QZG",
+      "39RZH",
+      "40QBM",
+      "40RBN"
+    ],
+    "clear_dates_available": 27,
+    "water_px": 12310,
+    "ndci_mean": 0.0707,
+    "ndci_p95": 0.183,
+    "frac_above_0.10": 0.2041,
+    "png": "msc_probe_mussafah.png"
+  }
+}

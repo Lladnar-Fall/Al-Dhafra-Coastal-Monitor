@@ -1,0 +1,138 @@
+{
+  "shuweihat": {
+    "passes_used": 15,
+    "passes": [
+      {
+        "date": "2026-11-06",
+        "mean": -0.0771,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 0.09
+      },
+      {
+        "date": "2026-10-27",
+        "mean": -0.1519,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": -1.33
+      },
+      {
+        "date": "2026-11-21",
+        "mean": -0.1587,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": -1.46
+      },
+      {
+        "date": "2026-10-19",
+        "mean": -0.0926,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": -0.21
+      },
+      {
+        "date": "2026-10-02",
+        "mean": -0.047,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 0.66
+      },
+      {
+        "date": "2026-11-01",
+        "mean": -0.1063,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": -0.47
+      },
+      {
+        "date": "2026-10-17",
+        "mean": -0.0907,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": -0.17
+      },
+      {
+        "date": "2026-10-22",
+        "mean": -0.0551,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 0.5
+      },
+      {
+        "date": "2026-10-07",
+        "mean": -0.007,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 1.41
+      },
+      {
+        "date": "2026-09-29",
+        "mean": -0.0576,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 0.46
+      },
+      {
+        "date": "2026-09-27",
+        "mean": -0.1914,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": -2.08
+      },
+      {
+        "date": "2026-09-22",
+        "mean": -0.0372,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 0.84
+      },
+      {
+        "date": "2026-11-08",
+        "mean": -0.0063,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 1.43
+      },
+      {
+        "date": "2026-10-12",
+        "mean": -0.0393,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": 0.8
+      },
+      {
+        "date": "2026-12-01",
+        "mean": -0.1069,
+        "tiles": [
+          "39QXG"
+        ],
+        "sigma": -0.48
+      }
+    ],
+    "scene_mean_min": -0.1914,
+    "scene_mean_max": -0.0063,
+    "seasonal_mean": -0.0817,
+    "noise_floor_std": 0.0528,
+    "composite": {
+      "water_px": 218338,
+      "ndci_mean": -0.0635,
+      "ndci_p95": 0.0,
+      "frac_above_0.10": 0.0079
+    },
+    "png": "baseline_shuweihat.png"
+  }
+}

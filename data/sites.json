@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-12-08T18:29:10+00:00",
+  "window": {
+    "start": "2026-10-09",
+    "end": "2026-12-08"
+  },
+  "mode_requested": "auto",
+  "sites": {
+    "mirfa": {
+      "id": "mirfa",
+      "name": "Mirfa Coast",
+      "role": "monitored",
+      "lat": 24.142,
+      "lon": 53.48,
+      "note": null,
+      "clear_dates_in_window": 12,
+      "data_mode": "current",
+      "data_mode_note": "Current observation.",
+      "observed_at": "2026-12-06",
+      "age_days": 2,
+      "status": "normal",
+      "status_reason": "within_normal_range",
+      "headline": "No unusual signal",
+      "explanation": "Water colour in the latest clear image is within the range this coast normally shows at this time of year.",
+      "action": "No action needed. The area is screened again as new clear imagery becomes available.",
+      "image": "img/mirfa_2026-12-06.png",
+      "diagnostics": {
+        "sigma": -2.46,
+        "ndci_mean": -0.2211,
+        "ndci_p95": -0.1062,
+        "frac_above_0.10": 0.0009,
+        "water_px": 545036,
+        "reliability": {
+          "dark_water": false,
+          "broad_field": false,
+          "smooth_field": false,
+          "reliable": true,
+          "reasons": []
+        },
+        "hot_pixels": 471,
+        "seasonal_mean": -0.0814,
+        "noise_floor_std": 0.0569,
+        "baseline_file": "/workspace/chats/6e4a4b71804ccd37c4f49d1d/data/baselines/mirfa.json",
+        "tiles": [
+          "39QYG"
+        ],
+        "items": [
+          "S2C_39QYG_20261206_0_L2A"
+        ]
+      }
+    },
+    "shuweihat": {
+      "id": "shuweihat",
+      "name": "Shuweihat Coast",
+      "role": "monitored",
+      "lat": 24.161,
+      "lon": 52.569,
+      "note": null,
+      "clear_dates_in_window": 12,
+      "data_mode": "current",
+      "data_mode_note": "Current observation.",
+      "observed_at": "2026-12-06",
+      "age_days": 2,
+      "status": "normal",
+      "status_reason": "within_normal_range",
+      "headline": "No unusual signal",
+      "explanation": "Water colour in the latest clear image is within the range this coast normally shows at this time of year.",
+      "action": "No action needed. The area is screened again as new clear imagery becomes available.",
+      "image": "img/shuweihat_2026-12-06.png",
+      "diagnostics": {
+        "sigma": -8.37,
+        "ndci_mean": -0.5236,
+        "ndci_p95": 0.0,
+        "frac_above_0.10": 0.0105,
+        "water_px": 213897,
+        "reliability": {
+          "dark_water": false,
+          "broad_field": false,
+          "smooth_field": false,
+          "reliable": true,
+          "reasons": []
+        },
+        "hot_pixels": 2242,
+        "seasonal_mean": -0.0817,
+        "noise_floor_std": 0.0528,
+        "baseline_file": "/workspace/chats/6e4a4b71804ccd37c4f49d1d/data/baselines/shuweihat.json",
+        "tiles": [
+          "39QXG"
+        ],
+        "items": [
+          "S2C_39QXG_20261206_0_L2A"
+        ]
+      }
+    },
+    "mussafah": {
+      "id": "mussafah",
+      "name": "Mussafah South Channel",
+      "role": "validation",
+      "lat": 24.31,
+      "lon": 54.483,
+      "note": "Demonstration AOI over the dredged channel, not an official EAD boundary. EAD's nearest station is Stn-2.",
+      "clear_dates_in_window": 21,
+      "data_mode": "current",
+      "data_mode_note": "Current observation.",
+      "observed_at": "2026-12-08",
+      "age_days": 0,
+      "status": "normal",
+      "status_reason": "within_normal_range",
+      "headline": "No unusual signal",
+      "explanation": "Water colour in the latest clear image is within the range this coast normally shows at this time of year.",
+      "action": "No action needed. The area is screened again as new clear imagery becomes available.",
+      "image": "img/mussafah_2026-12-08.png",
+      "diagnostics": {
+        "sigma": 0.92,
+        "ndci_mean": 0.1535,
+        "ndci_p95": 0.5719,
+        "frac_above_0.10": 0.4561,
+        "water_px": 10324,
+        "reliability": {
+          "dark_water": true,
+          "broad_field": true,
+          "smooth_field": false,
+          "reliable": false,
+          "reasons": [
+            "dark_water",
+            "broad_field"
+          ]
+        },
+        "hot_pixels": 4709,
+        "seasonal_mean": 0.0973,
+        "noise_floor_std": 0.0611,
+        "baseline_file": "/workspace/chats/6e4a4b71804ccd37c4f49d1d/data/baselines/mussafah.json",
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "items": [
+          "S2B_39QZG_20261208_0_L2A",
+          "S2B_40QBM_20261208_0_L2A",
+          "S2B_39RZH_20261208_0_L2A",
+          "S2B_40RBN_20261208_0_L2A"
+        ]
+      }
+    }
+  },
+  "summary": {
+    "monitored_total": 2,
+    "monitored_status": {
+      "normal": 2,
+      "review": 0,
+      "high": 0,
+      "insufficient": 0
+    },
+    "attention": [],
+    "historical": [],
+    "unavailable": [],
+    "latest_observation": "2026-12-08"
+  }
+}
