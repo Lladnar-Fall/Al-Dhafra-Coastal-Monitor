@@ -1,0 +1,195 @@
+{
+  "mussafah": {
+    "passes_used": 15,
+    "passes": [
+      {
+        "date": "2026-09-22",
+        "mean": 0.0768,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": -0.34
+      },
+      {
+        "date": "2026-09-27",
+        "mean": 0.011,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": -1.41
+      },
+      {
+        "date": "2026-11-01",
+        "mean": 0.1377,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": 0.66
+      },
+      {
+        "date": "2026-11-08",
+        "mean": 0.0256,
+        "tiles": [
+          "39QZG",
+          "39QZG",
+          "39RZH",
+          "39RZH",
+          "40QBM",
+          "40QBM",
+          "40RBN",
+          "40RBN"
+        ],
+        "sigma": -1.17
+      },
+      {
+        "date": "2026-09-24",
+        "mean": 0.153,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": 0.91
+      },
+      {
+        "date": "2026-10-19",
+        "mean": 0.1433,
+        "tiles": [
+          "39QZG",
+          "39QZG",
+          "39RZH",
+          "39RZH",
+          "40QBM",
+          "40QBM",
+          "40RBN",
+          "40RBN"
+        ],
+        "sigma": 0.75
+      },
+      {
+        "date": "2026-10-27",
+        "mean": 0.0608,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": -0.6
+      },
+      {
+        "date": "2026-10-17",
+        "mean": 0.1574,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": 0.98
+      },
+      {
+        "date": "2026-11-06",
+        "mean": -0.0014,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": -1.62
+      },
+      {
+        "date": "2026-09-29",
+        "mean": 0.1139,
+        "tiles": [
+          "39QZG",
+          "39QZG",
+          "39RZH",
+          "39RZH",
+          "40QBM",
+          "40QBM",
+          "40RBN",
+          "40RBN"
+        ],
+        "sigma": 0.27
+      },
+      {
+        "date": "2026-10-06",
+        "mean": 0.2222,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": 2.05
+      },
+      {
+        "date": "2026-11-03",
+        "mean": 0.0642,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": -0.54
+      },
+      {
+        "date": "2026-09-17",
+        "mean": 0.1213,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": 0.39
+      },
+      {
+        "date": "2026-09-19",
+        "mean": 0.1292,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": 0.52
+      },
+      {
+        "date": "2026-10-22",
+        "mean": 0.0445,
+        "tiles": [
+          "39QZG",
+          "39RZH",
+          "40QBM",
+          "40RBN"
+        ],
+        "sigma": -0.86
+      }
+    ],
+    "scene_mean_min": -0.0014,
+    "scene_mean_max": 0.2222,
+    "seasonal_mean": 0.0973,
+    "noise_floor_std": 0.0611,
+    "composite": {
+      "water_px": 13031,
+      "ndci_mean": 0.0901,
+      "ndci_p95": 0.152,
+      "frac_above_0.10": 0.4342
+    },
+    "png": "baseline_mussafah.png"
+  }
+}

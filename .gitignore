@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+
+web/node_modules/
+web/dist/
+
+# the generated report and its card images are kept on purpose:
+# data/sites.json, data/historical/sites.json, data/img/, data/baselines/
+
+# generated Sites bundle (rebuild with: node deploy/build.mjs)
+deploy/public/
+deploy/worker.js
+
+# local archive of the project, and loose screenshots written by the scripts
+bloom-watch.zip
+/*.png
+
+# local design drafts and UI review screenshots
+redesign/
+review/
