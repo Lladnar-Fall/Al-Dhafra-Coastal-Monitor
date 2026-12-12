@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloom Watch: satellite screening of coastal water in Al Dhafra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a0f;--bg2:#0b141e;--card:#0b141e;--ink:#050a0f;--line:rgba(255,255,255,0.09);--text:#eef3f8;--mute:#8fa3b8;--amber:#f08a4b;--coral:#f08a4b;--red:#e4572e;--teal:#4fb3a5;--side:380px;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.eyebrow,.marker{font:600 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
+/* sticky nav */
+#topnav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 28px;background:rgba(5,10,15,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);max-width:100%}
+#topnav .nav-status{display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+#topnav .nav-status .ns-date{color:var(--mute)}
+#topnav .nav-status .ns-badge{color:var(--bg);background:var(--amber);border-radius:999px;padding:3px 10px}
+#topnav .brand{font:600 18px/1 "Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:.01em;text-decoration:none;color:var(--text);white-space:nowrap;flex:0 0 auto}
+#topnav .brand span{color:var(--amber)}
+#topnav nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;min-width:0;flex:1 1 auto;justify-content:flex-end;padding-right:2px}
+#topnav nav a{color:var(--mute);text-decoration:none;font-size:13px;white-space:nowrap;padding:6px 10px;border-radius:999px;flex:0 0 auto}
+#topnav nav a:hover,#topnav nav a:focus-visible{color:var(--text);background:#ffffff14}
+#topnav nav a b{color:var(--amber);font-weight:600;margin-right:5px}
+/* hero: full-screen 3D */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.hero-stage{position:relative;flex:1 1 auto;min-height:340px;overflow:hidden;width:100%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,10,15,.82) 0%,rgba(5,10,15,.45) 42%,rgba(5,10,15,.08) 70%,rgba(5,10,15,0) 86%),linear-gradient(0deg,rgba(5,10,15,.9) 0%,rgba(5,10,15,.55) 36%,rgba(5,10,15,.18) 62%,rgba(5,10,15,0) 84%)}
+.hero-copy-wrap{position:absolute;left:28px;bottom:26px;z-index:3;max-width:min(560px,calc(100% - 56px));pointer-events:none}
+.hero-copy{background:linear-gradient(90deg,rgba(5,10,15,.66),rgba(5,10,15,.22) 72%,rgba(5,10,15,0));border-radius:12px;padding:14px 18px 14px 14px}
+.hero-copy{position:static;max-width:100%;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.hero-copy h1 em{font-style:italic;color:var(--amber)}
+.fig-tag{position:absolute;left:28px;top:18px;z-index:3;font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+#previewBadge{position:absolute;right:28px;top:52px;z-index:4;background:rgba(240,138,75,.16);border:1px solid var(--amber);border-radius:999px;padding:6px 12px;font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#ffd9bd;max-width:calc(100% - 56px)}
+#previewBadge[hidden]{display:none}
+#previewBadge label{cursor:pointer;text-decoration:underline}
+#previewBadge label:hover{color:#fff}
+.descend{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(5,10,15,.72);color:var(--text);text-decoration:none;font-size:14px;pointer-events:auto}
+.descend:hover,.descend:focus-visible{border-color:var(--amber);color:var(--amber)}
+.hero-copy h1{font:600 clamp(38px,5.4vw,68px)/1.04 "Playfair Display",Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.015em}
+.hero-copy p{margin:0 0 8px;color:#c4d2dc;max-width:44ch;font-size:16px}
+.hero-copy small{color:var(--mute)}
+.detail-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 34px;border:1px solid var(--line);border-radius:14px;padding:24px;background:#050a0f80;margin-top:22px}
+.detail-panel section{min-width:0}
+.detail-panel h2{font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px;color:var(--mute);font-weight:600}
+#sites{display:flex;flex-wrap:wrap;gap:8px}
+#sites button{border:1px solid var(--line);border-radius:6px;padding:6px 10px;text-align:left}
+#sites button.on{border-color:var(--amber);background:#f08a4b1a}
+#sites small{display:block;color:var(--mute);font-size:12px}
+#verdict{font:600 34px/1.1 "Playfair Display",Georgia,serif;margin:0 0 6px}
+#verdict.hi{color:var(--red)}#verdict.mid{color:var(--amber)}#verdict.warn{color:var(--amber)}#verdict.lo{color:var(--teal)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;text-align:right}
+ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li b{min-width:54px;font-weight:600}li.fail b{color:var(--red)}li.ok b{color:var(--teal)}
+#alert{white-space:pre-line;border-left:3px solid var(--amber);padding:2px 0 2px 12px;font-size:14px}
+.note{color:var(--mute);font-size:13px}
+.explorer-controls{position:relative;z-index:5;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:10px 28px 12px;background:rgba(11,20,30,.97);border-top:1px solid var(--line);width:100%}
+/* how-to-read bar: plain-words caption + 3-dot key above the 3D canvas (hero top and Section 04 header; same bar, two places) */
+.surface-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;width:100%;padding:10px 16px;background:rgba(11,20,30,.94);border-bottom:1px solid var(--line);font-size:13px;color:#c4d2dc}
+.surface-key.inset{border:1px solid var(--line);border-radius:12px;margin:0 0 14px}
+.surface-key .sk-cap{margin:0;flex:1 1 300px;max-width:72ch}
+.surface-key .sk-cap strong{color:var(--text)}
+.surface-key .sk-dots{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
+.surface-key .sk-dots li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.surface-key .sk-dots i{width:11px;height:11px;border-radius:50%;background:var(--dot);border:1px solid rgba(255,255,255,.4);flex:0 0 auto}
+/* Section 04 dock: same live canvas docks here on scroll (new layout rules only; no existing style changed) */
+.explorer-dock{margin:22px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050a0f}
+#dockStage{position:relative;height:min(58vh,540px);min-height:320px;width:100%}
+#dockStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#dockControls:empty{display:none}
+#dockControls .explorer-controls{border-top:1px solid var(--line)}
+@media(max-width:700px){#dockStage{height:420px;min-height:420px}}
+#tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#tl{flex:1 1 300px}
+#views{display:flex;gap:4px}#views button{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#050a0fb8}
+#views button.on{background:var(--text);color:var(--ink);border-color:var(--text)}
+#camPresets{display:flex;gap:4px}#camPresets button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#050a0fb8;font-size:12px;white-space:nowrap}
+#camPresets button:hover,#camPresets button:focus-visible{border-color:var(--amber);color:var(--amber)}
+#tools label{color:var(--mute);display:flex;gap:8px;align-items:center}
+#leg{display:block;width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#0c2d48,#14919b,#2ec4b6,#f08a4b,#ff5a36)}
+#tl{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-bottom:2px}
+#tl button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:38px;color:var(--mute);font-size:12px}
+#tl i{display:block;width:12px;height:var(--h);background:var(--teal);border-radius:3px 3px 0 0;opacity:.7}
+#tl .flag i{background:repeating-linear-gradient(45deg,var(--amber) 0 3px,#8a6a25 3px 6px)}
+#tl .on i{opacity:1;outline:2px solid var(--text);outline-offset:2px}#tl .on{color:var(--text)}
+/* compact live readout of the selected pass (values filled by panel(), — when no data) */
+.live-readout{position:absolute;right:28px;bottom:26px;z-index:3;display:flex;flex-direction:column;gap:4px;background:rgba(5,10,15,.82);border:1px solid var(--line);border-radius:12px;padding:12px 16px;pointer-events:none;font-family:"JetBrains Mono",ui-monospace,monospace;max-width:calc(100% - 56px)}
+.live-readout .lr-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.live-readout .lr-row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.live-readout b{font-weight:600;color:var(--text);font-size:15px}
+.live-readout .lr-site{color:var(--mute);font-size:13px}
+.live-readout .lr-verdict{color:var(--amber);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+#tip{position:fixed;pointer-events:none;max-width:270px;background:#050a0ff5;border:1px solid var(--line);border-radius:6px;padding:8px 11px;font-size:13px;z-index:60}
+#tip b{display:block}#tip span{display:block;color:var(--mute);margin-top:2px}#tip small{display:block;margin-top:4px;opacity:.6}
+#empty{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg);z-index:50}
+#empty h1{font:600 40px/1.05 "Playfair Display",Georgia,serif;margin:0}
+#empty p{max-width:46ch;margin:0 auto;color:var(--mute)}
+#empty[hidden]{display:none}
+/* Step 2 scroll sections */
+.story-section{background:var(--bg2);border-top:1px solid var(--line);padding:72px 28px 84px;scroll-margin-top:64px}
+.story-section.alt{background:var(--bg)}
+.story-inner{max-width:980px;margin:0 auto}
+.story-section h3{font:600 clamp(26px,3.4vw,40px)/1.15 "Playfair Display",Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
+.story-section h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--text);margin:28px 0 8px}
+.story-section p{color:#c4d2dc;max-width:68ch;margin:0 0 12px}
+.story-section .lede{font-size:17px;color:var(--text)}
+.callout{border-left:3px solid var(--amber);background:#f08a4b14;padding:14px 16px;border-radius:0 8px 8px 0;max-width:68ch;margin:18px 0}
+.callout p{margin:0;color:var(--text)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:26px 0 8px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:18px;background:#050a0f80}
+.stat b{display:block;font:600 40px/1 "Playfair Display",Georgia,"Times New Roman",serif;color:var(--amber);margin-bottom:8px}
+.stat span{color:var(--mute);font-size:13px;display:block}
+.plain-list{list-style:none;padding:0;margin:0;max-width:68ch}
+.plain-list li{display:flex;gap:10px;padding:6px 0;color:#c4d2dc}
+.plain-list li::before{content:"—";color:var(--amber)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:18px;background:#050a0f80}
+.step .n{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;display:block;margin-bottom:8px}
+.step h5{font:600 20px/1.2 "Playfair Display",Georgia,serif;margin:0 0 8px}
+.step p{font-size:14px;margin:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:18px;background:#050a0f}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);background:#0b131d}
+tbody tr{cursor:pointer}tbody tr:hover,tbody tr.sel{background:#f08a4b14}
+td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber);font-weight:600}td.verdict-warn{color:var(--amber);font-weight:600}td.verdict-lo{color:var(--teal);font-weight:600}
+.evidence-note{color:var(--mute);font-size:13px;margin-top:10px;max-width:68ch}
+/* desktop split hero: the 3D surface keeps the right side, the copy stays in a left column so peaks never cross the headline */
+@media(min-width:901px){
+ .hero canvas{left:40%;width:60%}
+ .hero-copy-wrap{max-width:min(520px,34%)}
+ .fig-tag{left:calc(40% + 22px)}
+}
+@media(max-width:900px){
+ .hero-copy-wrap{left:16px;bottom:16px;max-width:calc(100% - 32px)}
+ .hero-copy h1{font-size:34px}.hero-copy p{font-size:15px}
+ #topnav{padding:10px 16px;gap:8px 12px}
+ #topnav nav{order:3;flex-basis:100%;margin-left:0;justify-content:flex-start}
+ #topnav nav a{padding:5px 8px;font-size:12px}
+ .story-section{padding:52px 16px 64px}
+ .explorer-controls{padding:10px 16px 12px}
+ .fig-tag{left:16px;top:12px}
+}
+@media(max-width:700px){
+ .hero-stage{min-height:560px}
+ .live-readout{right:16px;bottom:auto;top:44px;max-width:calc(100% - 32px)}
+ #previewBadge{right:16px;top:126px;max-width:calc(100% - 32px);text-transform:none;letter-spacing:0}
+ .hero-copy-wrap{bottom:auto;top:158px}
+ #topnav .nav-status{display:none}
+}
+</style>
+</head>
+<body>
+<nav id="topnav" aria-label="Page sections">
+ <a class="brand" href="#explorer">BLOOM WATCH</a>
+ <nav>
+  <a href="#problem">Problem</a>
+  <a href="#found">Findings</a>
+  <a href="#how">System</a>
+  <a href="#explorer-details">Live 3D</a>
+  <a href="#evidence">Passes</a>
+  <a href="#limits">Limits</a>
+ </nav>
+ <span class="nav-status" aria-label="Selected pass status"><span class="ns-date" id="navDate">—</span><span class="ns-badge" id="navVerdict">—</span></span>
+</nav>
+<main>
+<!-- 04 / Live 3D explorer: full-viewport 3D hero, controls docked below it -->
+<section id="explorer" class="hero" aria-label="Live 3D explorer">
+ <div class="surface-key" role="note" aria-label="How to read this 3D surface">
+  <p class="sk-cap"><strong>How to Read This 3D Surface:</strong> Height = chlorophyll / anomaly strength (NDCI) from Sentinel-2 satellite pixels — taller peaks mean stronger bloom-like signals near the intake.</p>
+  <ul class="sk-dots"><li><i style="--dot:#b59872" aria-hidden="true"></i>Tan = Land/Shoreline</li><li><i style="--dot:#14919b" aria-hidden="true"></i>Low Teal = Clear Water</li><li><i style="--dot:#f08a4b" aria-hidden="true"></i>Tall Amber/Coral Peaks = Elevated Signal</li></ul>
+ </div>
+ <div class="hero-stage">
+  <canvas id="c" aria-label="3D view of the water surface for the selected satellite pass"></canvas>
+  <p class="fig-tag">Fig. 00 — Satellite water surface · Drag to steer</p>
+  <div id="previewBadge" hidden>Preview Mode — Run <code>export_site.py</code> to load Sentinel-2 pass · <label>open bloom_data.json<input id="filePreview" type="file" accept=".json" hidden></label></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy-wrap">
+   <div class="hero-copy">
+    <p class="eyebrow">Sentinel-2 · Mirfa &amp; Shuweihat · Al Dhafra, UAE</p>
+    <h1>Coastal water, watched <em>pass by pass.</em></h1>
+    <p>Satellite screening of coastal water near Al Dhafra’s desalination intakes at Mirfa and Shuweihat, one clear pass at a time. The 3D surface height shows chlorophyll signal strength (NDCI) near the intake — taller peaks mean a stronger bloom-like signal. A flagged pass is a screening signal, not a confirmed bloom.</p>
+    <a class="descend" href="#problem">Descend ↓</a>
+   </div>
+  </div>
+  <div class="live-readout" aria-label="Selected pass">
+   <span class="lr-label">Selected pass</span>
+   <b id="liveWhen">—</b>
+   <span class="lr-row"><span class="lr-site" id="liveSite">—</span><span class="lr-verdict" id="liveVerdict">—</span></span>
+  </div>
+ </div>
+ <div class="explorer-controls">
+  <div id="tools"><div id="views"></div><div id="camPresets" role="group" aria-label="Camera views"><button type="button" data-cam="3d">3D View</button><button type="button" data-cam="top">Top-Down</button><button type="button" data-cam="reset">Reset</button></div><label>Height <input id="ex" type="range" min="0" max="1.8" step=".05" value="0.85" aria-label="Height exaggeration"></label><span id="legwrap"><span id="leg"></span></span></div>
+  <nav id="tl" aria-label="Satellite passes"></nav>
+ </div>
+</section>
+<section id="explorer-details" class="story-section alt" aria-label="Pass details and quality checks">
+ <div class="story-inner">
+  <p class="marker">Live 3D explorer — pass details</p>
+  <h3>One pass, read in full.</h3>
+  <p>Drag the surface here to turn it. Hover for pixel detail. Use the control bar under the surface to change the view, raise the relief, and scrub the timeline.</p>
+  <div class="surface-key inset" role="note" aria-label="How to read this 3D surface">
+   <p class="sk-cap"><strong>How to Read This 3D Surface:</strong> Height = chlorophyll / anomaly strength (NDCI) from Sentinel-2 satellite pixels — taller peaks mean stronger bloom-like signals near the intake.</p>
+   <ul class="sk-dots"><li><i style="--dot:#b59872" aria-hidden="true"></i>Tan = Land/Shoreline</li><li><i style="--dot:#14919b" aria-hidden="true"></i>Low Teal = Clear Water</li><li><i style="--dot:#f08a4b" aria-hidden="true"></i>Tall Amber/Coral Peaks = Elevated Signal</li></ul>
+  </div>
+  <div id="explorer-dock" class="explorer-dock"><div id="dockStage"></div><div id="dockControls"></div></div>
+  <div class="detail-panel">
+   <section><h2>Site and season</h2><div id="sites"></div></section>
+   <section><h2 id="when">—</h2><p id="verdict">—</p><p id="why" class="note">—</p></section>
+   <section><dl id="stats"></dl></section>
+   <section><h2>Signal-quality checks</h2><ul id="checks"></ul></section>
+   <section><h2>What the operator would receive (mock, nothing is sent)</h2><div id="alert">—</div></section>
+   <section class="note">The chlorophyll proxy (NDCI) is a spectral index, not a chlorophyll measurement. A flagged pass is a reason to look closer, not a confirmed bloom. Sentinel-2 passes about once a week.</section>
+  </div>
+ </div>
+</section>
+<section id="problem" class="story-section">
+ <div class="story-inner">
+  <p class="marker">01 / The problem</p>
+  <h3>Desalination intakes need an early warning they can trust.</h3>
+  <p class="lede">Algae and sediment can reach a desalination intake with little notice. A plant needs time to prepare. A false alarm also has a cost.</p>
+  <p>Bloom Watch screens coastal water near the Mirfa and Shuweihat intakes, one clear Sentinel-2 pass at a time. It uses a chlorophyll proxy, called NDCI. The proxy is a spectral index, not a chlorophyll measurement.</p>
+  <p>Each pass is compared with the same site’s season. The page then asks three quality questions. Is the water too dark to read? Is the elevated patch too broad? Does the patch have no clear edge? A fail on any question means Unconfirmed.</p>
+  <div class="callout"><p><strong>What the evidence says, in plain words:</strong> a flagged pass is a screening signal, not a confirmed bloom. It is a reason to look closer.</p></div>
+  <p id="problemStats" class="note">—</p>
+ </div>
+</section>
+<section id="found" class="story-section alt">
+ <div class="story-inner">
+  <p class="marker">02 / What we found</p>
+  <h3>What the passes show, site by site.</h3>
+  <p>Every number below comes from the data embedded in this page. If no data is loaded, the page shows —.</p>
+  <div id="statGrid" class="stats-grid" aria-label="Site statistics">—</div>
+  <h4>What the evidence says, in plain words</h4>
+  <div id="plainWords"></div>
+ </div>
+</section>
+<section id="how" class="story-section">
+ <div class="story-inner">
+  <p class="marker">03 / How it works</p>
+  <h3>Four steps, from satellite pass to check on the water.</h3>
+  <div class="steps">
+   <div class="step"><span class="n">Step 1</span><h5>Sense</h5><p>Sentinel-2 passes about once a week. Bloom Watch reads the clear water pixels in each pass near each intake.</p></div>
+   <div class="step"><span class="n">Step 2</span><h5>Decide</h5><p>The pass mean proxy is compared with the site season. The page shows the difference in σ (sigma) units and tests water brightness, patch size, and patch edge.</p></div>
+   <div class="step"><span class="n">Step 3</span><h5>Alert</h5><p>The panel shows a mock operator alert. Nothing is sent. The alert text says this is a screening signal, not a confirmed bloom.</p></div>
+   <div class="step"><span class="n">Step 4</span><h5>Verify</h5><p>A Check verdict suggests a water sample near the intake. A Watch verdict suggests comparison with the next clear pass. An Unconfirmed pass suggests no action on this scene alone.</p></div>
+  </div>
+  <p>Open the <a href="#explorer">live 3D explorer</a> above to turn the surface, change the view, and scrub the timeline. Use the height slider to exaggerate relief.</p>
+ </div>
+</section>
+<section id="evidence" class="story-section alt">
+ <div class="story-inner">
+  <p class="marker">04 / Evidence table</p>
+  <h3>Every pass, in one table.</h3>
+  <p>Select a row to load that pass in the 3D explorer. Passes that fail quality checks (dark_water, broad_field, smooth_field) show Unconfirmed.</p>
+  <div class="table-wrap"><table aria-label="Evidence table of satellite passes">
+   <thead><tr><th>Date</th><th>Site</th><th>Mean proxy</th><th>vs season (σ)</th><th>Water above threshold</th><th>Cloud</th><th>Verdict</th><th>Checks</th></tr></thead>
+   <tbody id="evidenceBody"><tr><td colspan="8">—</td></tr></tbody>
+  </table></div>
+  <p class="evidence-note">A flagged pass is a screening signal, not a confirmed bloom. The operator alert is a mock and nothing is sent.</p>
+ </div>
+</section>
+<section id="limits" class="story-section">
+ <div class="story-inner">
+  <p class="marker">05 / Limits &amp; next steps</p>
+  <h3>What this page cannot say, and what comes next.</h3>
+  <h4>Limits</h4>
+  <ul class="plain-list">
+   <li>The chlorophyll proxy (NDCI) is a spectral index, not a chlorophyll measurement.</li>
+   <li>A flagged pass is a screening signal, not a confirmed bloom.</li>
+   <li>Passes that fail quality checks show Unconfirmed: dark_water (water brightness), broad_field (patch size), smooth_field (patch edge).</li>
+   <li>Sentinel-2 passes about once a week, so fast changes can be missed between passes.</li>
+   <li>The operator alert is a mock. Nothing is sent.</li>
+  </ul>
+  <h4>Next steps</h4>
+  <ul class="plain-list">
+   <li>Confirm a Check pass with a water sample near the intake and an in-situ record.</li>
+   <li>Compare a Watch pass with the next clear pass and the intake’s own turbidity readings.</li>
+   <li>For an Unconfirmed pass, look at the next clear pass and any in-situ record. Do not act on this scene alone.</li>
+  </ul>
+  <div class="callout"><p><strong>What the evidence says, in plain words:</strong> use this page to decide where to look next. Use a sample to confirm.</p></div>
+ </div>
+</section>
+</main>
+<div id="tip" hidden></div>
+<div id="empty" hidden><h1>Bloom Watch</h1><p>No data loaded yet. Run <code>export_site.py</code> to build this page with your imagery, or open a <code>bloom_data.json</code> file here.</p><input id="file" type="file" accept=".json"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const EMBEDDED = null /*__BLOOM_DATA__*/;
+const $=s=>document.querySelector(s),NO=-32768,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const bin=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+const i16=b=>new Int16Array(bin(b).buffer);
+const hx=c=>[c>>16&255,c>>8&255,c&255].map(x=>x/255);
+// vivid scientific ramp: deep blue -> turquoise -> emerald -> amber/coral (display colours only; values/thresholds unchanged)
+const PROXY=[[-.1,hx(0x0c2d48)],[0,hx(0x14919b)],[.08,hx(0x2ec4b6)],[.15,hx(0xf08a4b)],[.3,hx(0xff5a36)]];
+const CHG=[[-.15,hx(0x0c2d48)],[0,hx(0x14919b)],[.1,hx(0x2ec4b6)],[.25,hx(0xf08a4b)],[.35,hx(0xff5a36)]];
+// sandy land tint for non-water pixels in the index/change (vertex-colour) modes; satellite mode keeps the real RGB texture masked to water (below)
+const LAND=hx(0xb59872);
+function ramp(S,v){if(v<=S[0][0])return S[0][1];for(let i=1;i<S.length;i++)if(v<=S[i][0]){const[p,c]=S[i-1],[q,d]=S[i],t=(v-p)/(q-p);return c.map((x,k)=>x+(d[k]-x)*t)}return S[S.length-1][1]}
+const NOTE={1:'Within the normal range for this pass.',2:'Elevated, and the water is not bright, so this is consistent with pigment. A candidate, not a confirmed bloom.',3:'Elevated, but the water is bright. Likely sediment, shallow bottom or a plume, not algae.'};
+const CHK={dark_water:['Water brightness','The water is so dark that the index divides two tiny numbers, so noise dominates.'],
+ broad_field:['Patch size','A large share of the water is elevated at once, which often means haze or a plume rather than a patch.'],
+ smooth_field:['Patch edge','The elevated area has no clear edge, so it cannot be told apart from a haze artefact.']};
+const VIEWS=[['sat','True Color'],['idx','Algae Signal'],['chg','vs. Season']];
+ let D,site,pass,view='sat',ex=.85,mesh,geo,target,grow=1,anim=0,drag=null;
+ let wire,pinGroup=null,pinIdx=-1,baseZ=null,userZoom=false,gridFrame=null,previewMode=false,morph=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- three.js scene
+const cv=$('#c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color(0x050a0f);S.fog=new THREE.FogExp2(0x050a0f,0.012);
+const cam=new THREE.PerspectiveCamera(40,1,.1,140),O={th:-.45,ph:Math.PI/4,r:19};
+// brighter rig: hemisphere + ambient lift shadows, key + fill directionals model the relief, rim light separates the patch from the dark page
+S.add(new THREE.HemisphereLight(0xcfe6f5,0x0b141e,.85));S.add(new THREE.AmbientLight(0xffffff,.42));
+const sun=new THREE.DirectionalLight(0xffffff,.95);sun.position.set(-6,10,4);S.add(sun);
+const fillLight=new THREE.DirectionalLight(0xbfe0ea,.38);fillLight.position.set(7,4,-5);S.add(fillLight);
+const rimLight=new THREE.DirectionalLight(0xffd9bd,.5);rimLight.position.set(2,3,-9);S.add(rimLight);
+// satellite mode: canvas texture built from the real RGB image blended toward the water mask (deep teal water, sandy land); index modes use vertex colours only
+const mSat=new THREE.MeshStandardMaterial({map:null,emissive:0x10242f,emissiveIntensity:.35,roughness:.85,metalness:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),mIdx=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+const wireMat=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.03,color:0xdfeaf2,depthWrite:false});
+// hover drop-line: thin vertical from the hovered surface point down to the base grid plane (y=0); shown on water hover only
+const hoverGeo=new THREE.BufferGeometry();hoverGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
+const hoverLine=new THREE.Line(hoverGeo,new THREE.LineBasicMaterial({color:0xf08a4b,transparent:true,opacity:.95}));hoverLine.visible=false;hoverLine.frustumCulled=false;S.add(hoverLine);
+// recorded plant/intake points used only to place the floating pins (README / bloom_watch.py); no data values change
+const INTAKES={mirfa:{lon:53.447,lat:24.121,label:'Mirfa intake'},shuweihat:{lon:52.568,lat:24.165,label:'Shuweihat intake'},mussafah:{lon:54.485,lat:24.310,label:'Mussafah Stn-2 (Calibration)'}};
+// satellite material: real RGB texture kept, but masked by vertex colours so land reads sandy and water reads deep teal (display only; values unchanged)
+mSat.color.setHex(0xffffff);
+function satWaterTint(i,v){ // v = NDCI; display tint only, values unchanged
+ if(v==null||isNaN(v))return hx(0x17637a);
+ const t=clamp((v+0.08)/0.30,0,1); // -0.08..0.22 maps across the teal range
+ const a=hx(0x0d3b52),b=hx(0x17637a);return a.map((x,k)=>x+(b[k]-x)*t)}
+const LAND_SAT=hx(0xb59872); // sandy coast colour used in satellite mode where cls is land/non-water
+const LAND_SAT_DARK=hx(0x8c7355);
+const AMBER_PEAK=hx(0xf08a4b); // warm tip colour for the tallest satellite peaks (display only; values unchanged)
+function kmPerUnit(){ // scene units are 10 across the bbox width; ground km per unit from the real bbox (display scale only)
+ if(!site||!site.bbox)return null;const[W,Sb,E,N]=site.bbox,latc=(Sb+N)/2*Math.PI/180;
+ const kx=(E-W)*111.32*Math.cos(latc)/10,kz=(N-Sb)*110.57/(10*site.h/site.w);return(kx+kz)/2}
+function unitsForKm(km){const k=kmPerUnit();return k?km/k:km*.53}
+function kmFromIntake(lat,lon){ // great-circle distance from a lat/lon to the intake pin (tooltip readout only)
+ const key=siteKey(site);if(!key)return null;const pt=INTAKES[key],R=6371;
+ const dLa=(lat-pt.lat)*Math.PI/180,dLo=(lon-pt.lon)*Math.PI/180;
+ const a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat*Math.PI/180)*Math.cos(pt.lat*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
+ return 2*R*Math.asin(Math.sqrt(a))}
+function makeLabel(text,scaleW){ // small dark pill sprite label (same style as the pin label; text only, no data values)
+ const c=document.createElement('canvas');c.width=640;c.height=112;const x=c.getContext('2d');
+ x.fillStyle='rgba(5,10,15,.80)';x.fillRect(4,14,632,84);
+ x.strokeStyle='#f08a4b';x.lineWidth=3;x.strokeRect(6,16,628,80);
+ x.fillStyle='#ffd9bd';x.font='600 42px Inter, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,320,58);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false}));
+ sp.scale.set(scaleW,scaleW*112/640,1);sp.renderOrder=20;return sp}
+function satPeakRange(){ // 75th/99th percentile of this pass's real water NDCI values (display only; cached per pass)
+ if(pass._pkRng)return pass._pkRng;
+ const vals=[];
+ for(let i=0;i<pass._n.length;i++)if(pass._c[i]&&pass._n[i]!==NO)vals.push(pass._n[i]/1e3);
+ if(!vals.length)return pass._pkRng={p75:NaN,p99:NaN};
+ vals.sort((a,b)=>a-b);
+ const q=f=>vals[clamp(Math.floor(f*vals.length),0,vals.length-1)];
+ return pass._pkRng={p75:q(.75),p99:q(.99)}}
+function buildSatTexture(img){ // canvas at grid resolution: real RGB (if loaded) blended 72% toward teal on water, 70% toward sandy tones on land; mask-only colours until the image arrives; tallest water peaks blended toward warm amber at the tips
+ const w=site.w,h=site.h,c=document.createElement('canvas');c.width=w;c.height=h;
+ const ctx=c.getContext('2d');
+ if(img)ctx.drawImage(img,0,0,w,h);
+ const im=ctx.getImageData(0,0,w,h),d=im.data;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=y*w+x,o=i*4;
+  const base=img?[d[o],d[o+1],d[o+2]]:[0,0,0];
+  let tint,warm=0;
+  if(pass._c[i]){const v=pass._n?pass._n[i]/1e3:NaN;tint=satWaterTint(i,v);
+   const rng=satPeakRange();
+   if(v===v&&rng.p99>rng.p75)warm=clamp((v-rng.p75)/(rng.p99-rng.p75),0,1); // 0 at the 75th percentile, 1 at the 99th
+   if(pass._c[i]>=2)warm=Math.max(warm,.45)} // flagged pixels (cls hot/turbid) read warm even on quieter passes
+  else{const t=(x+y)/(w+h);const a=LAND_SAT_DARK,b=LAND_SAT;tint=a.map((v,k)=>v+(b[k]-v)*t)}
+  const k=pass._c[i]?0.72:0.70;
+  d[o]=base[0]+(tint[0]*255-base[0])*k;d[o+1]=base[1]+(tint[1]*255-base[1])*k;d[o+2]=base[2]+(tint[2]*255-base[2])*k;d[o+3]=255;
+  if(warm>0){const aw=warm*.78;d[o]+=(AMBER_PEAK[0]*255-d[o])*aw;d[o+1]+=(AMBER_PEAK[1]*255-d[o+1])*aw;d[o+2]+=(AMBER_PEAK[2]*255-d[o+2])*aw}}
+ ctx.putImageData(im,0,0);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function buildGridFrame(){ // thin coordinate grid + border frame under the water patch (display only)
+ if(gridFrame){S.remove(gridFrame);gridFrame=null}
+ const W=10,D=site?10*site.h/site.w:10*30/42;
+ const g=new THREE.Group();
+ const grid=new THREE.GridHelper(10,10,0x8fa3b8,0x3d5a6b);grid.material.transparent=true;grid.material.opacity=.28;grid.position.y=-.02;g.add(grid);
+ const frameMat=new THREE.LineBasicMaterial({color:0x8fa3b8,transparent:true,opacity:.55});
+ const pts=[new THREE.Vector3(-W/2,0,-D/2),new THREE.Vector3(W/2,0,-D/2),new THREE.Vector3(W/2,0,D/2),new THREE.Vector3(-W/2,0,D/2),new THREE.Vector3(-W/2,0,-D/2)];
+ const frame=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),frameMat);g.add(frame);
+ if(site){ // north compass + 1 km scale bar on the south border of the base grid (display only; real bbox scale)
+  const u1=unitsForKm(1),amberMat=new THREE.LineBasicMaterial({color:0xf08a4b,transparent:true,opacity:.95});
+  const ax=W/2-.45,az0=D/2-.55;const az1=az0-Math.max(u1,.5);
+  const nArrow=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ax,.03,az0),new THREE.Vector3(ax,.03,az1)]),amberMat);g.add(nArrow);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(.09,.28,12),new THREE.MeshBasicMaterial({color:0xf08a4b}));cone.rotation.x=-Math.PI/2;cone.position.set(ax,.03,az1-.12);g.add(cone);
+  const nLab=makeLabel('N ↑',.55);nLab.position.set(ax,.34,az0+.12);g.add(nLab);
+  const sx0=-W/2+.25,sx1=sx0+u1,sz=D/2-.18;
+  const seg=new THREE.BufferGeometry().setFromPoints([
+   new THREE.Vector3(sx0,.03,sz),new THREE.Vector3(sx1,.03,sz),
+   new THREE.Vector3(sx0,.03,sz-.09),new THREE.Vector3(sx0,.03,sz+.09),
+   new THREE.Vector3(sx1,.03,sz-.09),new THREE.Vector3(sx1,.03,sz+.09)]);
+  g.add(new THREE.LineSegments(seg,new THREE.LineBasicMaterial({color:0xe8f0f6,transparent:true,opacity:.9})));
+  const sLab=makeLabel('1 km',.8);sLab.position.set((sx0+sx1)/2,.3,sz+.02);g.add(sLab)}
+ S.add(g);gridFrame=g}
+function fitR(){if(!site)return 19;const rad=Math.hypot(10,10*site.h/site.w)/2,vF=cam.fov*Math.PI/180,hF=2*Math.atan(Math.tan(vF/2)*cam.aspect);return rad/Math.sin(Math.min(vF,hF)/2)*1.02}
+function place(){cam.position.set(O.r*Math.sin(O.ph)*Math.sin(O.th),O.r*Math.cos(O.ph),O.r*Math.sin(O.ph)*Math.cos(O.th));cam.lookAt(0,0.2,0)} // centered in the right hero column
+function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(site&&!userZoom){O.r=fitR();place()}}
+addEventListener('resize',size);size();place();
+// gentle water shimmer: tiny sine offset on water vertices only, added on top of baseZ (data heights/ex scale unchanged)
+function applyWave(t){if(!geo||!baseZ)return;const p=geo.attributes.position.array,hasC=!!(pass&&pass._c);for(let i=0;i<baseZ.length;i++){const isWater=hasC?!!pass._c[i]:true;p[i*3+2]=baseZ[i]+(isWater&&!previewMode?0.010*Math.sin(p[i*3]*2.1+t*1.6)+0.008*Math.sin(p[i*3+1]*2.7-t*1.2):(isWater?0.018*Math.sin(p[i*3]*1.6+t*1.25)+0.014*Math.cos(p[i*3+1]*1.9-t):0))}geo.attributes.position.needsUpdate=true}
+(function loop(now){requestAnimationFrame(loop);if(mesh&&!reduce&&baseZ)applyWave((now||0)*.001);R.render(S,cam)})();
+function previewWave(){ // null BLOOM_DATA fallback: a plain ocean-blue wave surface so the template is never a black square (no data values are shown)
+ const w=42,h=30,W=10,D=W*h/w;
+ geo=new THREE.PlaneGeometry(W,D,w-1,h-1);
+ const col=new Float32Array(w*h*3),teal=hx(0x17637a),deep=hx(0x0d3b52);
+ for(let i=0;i<w*h;i++){const t=((i%w)/w+Math.floor(i/w)/h)/2,rgb=deep.map((x,k)=>x+(teal[k]-x)*t);col.set(rgb,i*3)}
+ geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+ target=new Float32Array(w*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++)target[y*w+x]=.32+.22*Math.sin(x*.55+y*.35);
+ const p=geo.attributes.position.array;baseZ=new Float32Array(target.length);
+ for(let i=0;i<target.length;i++){p[i*3+2]=target[i]*ex;baseZ[i]=p[i*3+2]}
+ geo.computeVertexNormals();geo.computeBoundingSphere();
+ mesh=new THREE.Mesh(geo,mIdx);mesh.rotation.x=-Math.PI/2;S.add(mesh);
+ wire=new THREE.Mesh(geo,wireMat);wire.rotation.x=-Math.PI/2;wire.position.y=.015;S.add(wire);
+ previewMode=true}
+
+function buildMesh(){
+ previewMode=false;
+ if(mesh){S.remove(mesh);if(pinGroup){S.remove(pinGroup);pinGroup=null;pinIdx=-1}baseZ=null;morph=null}
+ if(wire){S.remove(wire);wire=null}
+ if(geo)geo.dispose();
+ const{w,h}=site,W=10;geo=new THREE.PlaneGeometry(W,W*h/w,w-1,h-1);
+ geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(w*h*3),3));
+ mesh=new THREE.Mesh(geo,mSat);mesh.rotation.x=-Math.PI/2;S.add(mesh);target=new Float32Array(w*h);
+ wire=new THREE.Mesh(geo,wireMat);wire.rotation.x=-Math.PI/2;wire.position.y=.015;S.add(wire);
+ buildGridFrame();
+ buildPin();
+ if(!userZoom){O.r=fitR();place()}
+}
+function fill(){
+ const{w,h}=site,n=pass._n,c=pass._c,m=site._m;
+ const nz=new Float32Array(w*h),nc=new Float32Array(w*h*3);
+ for(let i=0;i<w*h;i++){
+  let z=.08,rgb=LAND;
+  if(c[i]){const v=n[i]/1e3,md=m[i]===NO?NaN:m[i]/1e3,val=view==='chg'?(isNaN(md)?0:v-md):v;
+   z=.3+clamp(val,-.1,.4)*6;
+   // sat mode: mask tint multiplied with the real RGB texture (deep teal water, sandy land); other modes: ramp colours
+   rgb=view==='sat'?(c[i]?satWaterTint(i,v):LAND_SAT):ramp(view==='chg'?CHG:PROXY,val)}
+  nz[i]=z;nc.set(rgb,i*3)}
+ // smooth water surface: 2 passes of a 3x3 weighted kernel (1,2,1 / 2,4,2 / 1,2,1 / 16) over water pixels only; land stays fixed.
+ // display heights only: pass._n and site._m are untouched, so hover tooltips still show the exact raw values.
+ const K=[1,2,1,2,4,2,1,2,1];
+ for(let s=0;s<2;s++){
+  const src=Float32Array.from(nz),dst=Float32Array.from(nz);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=y*w+x;if(!c[i])continue;
+   let sum=0,wt=0;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+    const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;
+    const j=yy*w+xx;if(!c[j])continue;
+    const k=K[(dy+1)*3+(dx+1)];sum+=src[j]*k;wt+=k}
+   if(wt)dst[i]=sum/wt}
+  nz.set(dst)}
+ // feather the shoreline: water pixels next to land blend toward the coast base height, so there is no vertical cliff
+ const coast=Float32Array.from(nz);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=y*w+x;if(!c[i])continue;
+  const near=(x>0&&!c[i-1])||(x<w-1&&!c[i+1])||(y>0&&!c[i-w])||(y<h-1&&!c[i+w]);
+  if(near)nz[i]=.10+(coast[i]-.10)*.5}
+ // smooth time-series morph: when a previous surface is on screen (same site/passes or view switch), lerp heights + vertex colours over ~600ms in rise(); first load / site change snaps and uses the grow-in
+ const canMorph=!reduce&&baseZ&&baseZ.length===nz.length&&geo.attributes.color.array.length===nc.length;
+ if(canMorph){
+  const fromZ=new Float32Array(nz.length),fromC=new Float32Array(geo.attributes.color.array);
+  for(let i=0;i<nz.length;i++)fromZ[i]=ex?baseZ[i]/ex:0; // current displayed raw heights (baseZ is post-exaggeration)
+  morph={fromZ,toZ:new Float32Array(nz),fromC,toC:nc};
+  target=nz; // morphStep writes interpolated raw heights into target, then heights(1) applies exaggeration
+  geo.attributes.color.array.set(fromC);geo.attributes.color.needsUpdate=true;
+  morphStep(0);
+ }else{morph=null;target=nz;geo.attributes.color.array.set(nc);geo.attributes.color.needsUpdate=true}
+}
+function morphStep(p){ // one morph frame: interpolate raw heights + vertex colours, then rebuild positions/normals via heights(1)
+ if(!morph)return;const col=geo.attributes.color.array,{fromZ,toZ,fromC,toC}=morph;
+ for(let i=0;i<toZ.length;i++)target[i]=fromZ[i]+(toZ[i]-fromZ[i])*p;
+ for(let i=0;i<col.length;i++)col[i]=fromC[i]+(toC[i]-fromC[i])*p;
+ geo.attributes.color.needsUpdate=true;heights(1);if(p>=1)morph=null}
+function heights(t){
+ const p=geo.attributes.position.array;baseZ=baseZ||new Float32Array(target.length);
+ for(let i=0;i<target.length;i++){const z=target[i]*t*ex;p[i*3+2]=z;baseZ[i]=z}
+ geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();
+}
+function rise(){cancelAnimationFrame(anim);
+ if(morph&&!reduce){const m=morph,t0=performance.now();(function f(now){if(morph!==m)return;const t=clamp((now-t0)/600,0,1),p=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;morphStep(p);if(t<1&&morph===m)anim=requestAnimationFrame(f)})(t0);return}
+ morph=null;if(reduce){heights(1);return}
+ const t0=performance.now();(function f(now){const t=clamp((now-t0)/900,0,1);heights(1-Math.pow(1-t,3));if(t<1)anim=requestAnimationFrame(f)})(t0)}
+function bumpSatVertex(){ /* satellite colours live in the canvas texture (buildSatTexture); vertex colours serve the index/change views */ }
+function texture(){
+ mesh.material=view==='sat'?mSat:mIdx;
+ if(view!=='sat')return;
+ // show mask colours at once, then blend in the real RGB image when it loads (cached per pass)
+ if(!pass._satTex){pass._satTex=buildSatTexture(null);mSat.map=pass._satTex;mSat.needsUpdate=true}
+ else{mSat.map=pass._satTex;mSat.needsUpdate=true}
+ if(pass._satDone||!pass.rgb)return;
+ const img=new Image();
+ img.onload=()=>{pass._satDone=true;pass._satTex=buildSatTexture(img);if((view==='sat')&&mesh&&pass===window._curPass){mSat.map=pass._satTex;mSat.needsUpdate=true}};
+ img.src=pass.rgb;
+}
+function siteKey(s){const id=(s&&s.id)||'';if(/mirfa/i.test(id)||/mirfa/i.test(s&&s.name||''))return'mirfa';if(/shuweihat/i.test(id)||/shuweihat/i.test(s&&s.name||''))return'shuweihat';if(/mussafah/i.test(id)||/mussafah/i.test(s&&s.name||''))return'mussafah';return null}
+function buildPin(){
+ const key=siteKey(site);if(!key||pinIdx!==null&&pinGroup&&(site._pinKey===key))return;
+ if(pinGroup){S.remove(pinGroup);pinGroup=null;pinIdx=-1}
+ if(!key)return;const pt=INTAKES[key],[W,Sb,E,N]=site.bbox;
+ const u=clamp((pt.lon-W)/(E-W),0,1),v=clamp((pt.lat-Sb)/(N-Sb),0,1);
+ const x=(u-.5)*10,z=(.5-v)*10*site.h/site.w; // mesh rotated -90deg about x: north (+y local) maps to -z, so north edge is -z
+ pinGroup=new THREE.Group();
+ const glow=new THREE.Mesh(new THREE.RingGeometry(.16,.24,32),new THREE.MeshBasicMaterial({color:0xffb27a,transparent:true,opacity:.85,side:THREE.DoubleSide}));glow.rotation.x=-Math.PI/2;glow.position.set(x,.06,z);
+ const innerRing=new THREE.Mesh(new THREE.RingGeometry(.07,.10,32),new THREE.MeshBasicMaterial({color:0xf08a4b,transparent:true,opacity:.9,side:THREE.DoubleSide}));innerRing.rotation.x=-Math.PI/2;innerRing.position.set(x,.065,z);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,1.1,8),new THREE.MeshBasicMaterial({color:0xffa15c}));
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.11,16,12),new THREE.MeshBasicMaterial({color:0xf08a4b}));
+ stem.position.set(x,.95,z);head.position.set(x,1.52,z);
+ // intake screening perimeter rings on the base plane: Inner Intake Zone (1 km) + Outer Screening Zone (3 km), real bbox scale
+ const ringAt=(r,wdt,color,op,y)=>{const rm=new THREE.Mesh(new THREE.RingGeometry(r-wdt/2,r+wdt/2,72),new THREE.MeshBasicMaterial({color,transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}));rm.rotation.x=-Math.PI/2;rm.position.set(x,y,z);return rm};
+ const rIn=unitsForKm(1),rOut=unitsForKm(3);
+ const zoneIn=ringAt(rIn,.06,0xf08a4b,.85,.075),zoneOut=ringAt(rOut,.05,0x7fd4c1,.5,.07);
+ pinGroup.add(glow,innerRing,zoneIn,zoneOut,stem,head);
+ // floating label above the head (canvas sprite; text only, no data values)
+ const lc=document.createElement('canvas');lc.width=256;lc.height=64;const lctx=lc.getContext('2d');
+ lctx.fillStyle='rgba(5,10,15,.78)';lctx.fillRect(0,8,256,48);
+ lctx.strokeStyle='#f08a4b';lctx.lineWidth=3;lctx.strokeRect(2,10,252,44);
+ lctx.fillStyle='#ffd9bd';lctx.font='600 26px Inter, sans-serif';lctx.textAlign='center';lctx.textBaseline='middle';lctx.fillText(pt.label,128,34);
+ const ltex=new THREE.CanvasTexture(lc);ltex.encoding=THREE.sRGBEncoding;
+ const label=new THREE.Sprite(new THREE.SpriteMaterial({map:ltex,transparent:true,depthWrite:false}));
+ label.scale.set(1.5,.375,1);label.position.set(x,1.95,z);pinGroup.add(label);
+ pinGroup.position.y=0;S.add(pinGroup);site._pinKey=key;pinIdx=2;
+}
+
+// ---- selection and panel
+function select(sid,pi,keepMesh){
+ const ns=D.sites.find(s=>s.id===sid);
+ if(ns!==site){site=ns;site._m=site._m||i16(site.median);buildMesh()}
+ pass=site.passes[pi==null?site.passes.length-1:pi];window._curPass=pass;
+ pass._n=pass._n||i16(pass.ndci);pass._c=pass._c||bin(pass.cls);
+ fill();texture();rise();panel();
+}
+function assess(p){
+ const s=p.sigma,r=p.reasons;
+ if(p.mean==null||p.water_px<1500)return['No reading','Too little clear water in this pass to say anything.','none','Do nothing: wait for the next clear pass.'];
+ if(r.length)return['Unconfirmed','Quality checks failed ('+r.map(k=>CHK[k][0].toLowerCase()).join(', ')+'). Do not call a bloom from this scene alone.','warn','Do not act on this scene alone. Look at the next clear pass and any in-situ record.'];
+ if(s>=2)return['Check','Well above this site’s season, and the quality checks passed.','hi','Consider a water sample near the intake, and ask EAD’s marine water quality team whether an incident is open.'];
+ if(s>=1)return['Watch','Above the season’s typical level, but within what noise can produce.','mid','Compare with the next clear pass and the intake’s own turbidity readings.'];
+ return['Quiet','In line with this site’s season.','lo','No action needed.'];
+}
+function panel(){
+ $('#sites').innerHTML=D.sites.map(s=>`<button data-s="${s.id}" class="${s===site?'on':''}">${s.name}<small>${s.start.slice(0,7)} to ${s.end.slice(0,7)}</small></button>`).join('');
+ $('#tl').innerHTML=site.passes.map((p,i)=>`<button data-i="${i}" class="${p===pass?'on':''} ${p.reasons.length?'flag':''}" aria-label="Pass ${p.date}"><i style="--h:${8+clamp((p.sigma==null?0:p.sigma)+1.5,0,4)*13}px"></i>${p.date.slice(5)}</button>`).join('');
+ $('#views').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" class="${k===view?'on':''}">${l}</button>`).join('');
+ $('#legwrap').hidden=view==='sat';
+ const[a,b,k,act]=assess(pass),sg=pass.sigma==null?'n/a':(pass.sigma>=0?'+':'')+pass.sigma.toFixed(1)+'σ';
+ $('#when').textContent=`${site.name}, ${new Date(pass.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`;
+ $('#verdict').className=k;$('#verdict').textContent=a;$('#why').textContent=b;
+ $('#stats').innerHTML=`<dt>Average proxy</dt><dd>${pass.mean==null?'n/a':pass.mean.toFixed(3)}</dd><dt>Against this site’s season</dt><dd>${sg}</dd><dt>Water above ${site.ndci_min}</dt><dd>${(pass.hot_share*100).toFixed(0)}%</dd><dt>Scene cloud cover</dt><dd>${pass.cloud==null?'n/a':pass.cloud+'%'}</dd><dt>Normal swing between passes</dt><dd>${site.noise_floor.toFixed(3)}</dd>`;
+ $('#checks').innerHTML=Object.keys(CHK).map(k=>`<li class="${pass.flags[k]?'fail':'ok'}"><b>${pass.flags[k]?'Failed':'Passed'}</b><span>${CHK[k][0]}${pass.flags[k]?': '+CHK[k][1]:''}</span></li>`).join('');
+ $('#alert').textContent=`To: plant operations duty engineer (example)\nSubject: ${a}, ${site.name}, satellite pass ${pass.date}\n\n${(pass.hot_share*100).toFixed(0)}% of clear water is above the chlorophyll-proxy threshold. ${b}\n\nSuggested action: ${act}\n\nThis is a satellite screening signal, not a confirmed bloom.`;
+ // compact live readout in the hero (same pass values, — placeholders before data loads)
+ const lw=$('#liveWhen'),lv=$('#liveVerdict'),lsi=$('#liveSite');
+ if(lw)lw.textContent=pass.date;
+ if(lsi)lsi.textContent=site.name;
+ if(lv)lv.textContent=a;
+ // top nav status: same selected pass, written here so assess() stays unchanged
+ const _nd=$('#navDate'),_nv=$('#navVerdict');
+ if(_nd)_nd.textContent=pass.date;
+ if(_nv)_nv.textContent=a;
+ story();
+}
+// ---- Step 2 story: stats, plain words, evidence table (all values from D / BLOOM_DATA, — when null)
+function fmtMean(p){return p.mean==null?'—':p.mean.toFixed(3)}
+function fmtSigma(p){return p.sigma==null?'—':(p.sigma>=0?'+':'')+p.sigma.toFixed(1)+'σ'}
+function fmtHot(p){return p.hot_share==null?'—':(p.hot_share*100).toFixed(0)+'%'}
+function fmtCloud(p){return p.cloud==null?'—':p.cloud+'%'}
+function checkLabels(p){return p.reasons&&p.reasons.length?p.reasons.map(k=>CHK[k]?CHK[k][0]:k).join(', '):'All passed'}
+function story(){
+ const g=$('#statGrid'),w=$('#plainWords'),tb=$('#evidenceBody'),ps=$('#problemStats');
+ if(!D||!D.sites||!D.sites.length){if(g)g.textContent='—';if(w)w.innerHTML='<p class="note">—</p>';if(tb)tb.innerHTML='<tr><td colspan="8">—</td></tr>';if(ps)ps.textContent='—';return}
+ // big-number stat blocks: one per site-season, latest pass + season swing
+ if(g)g.innerHTML=D.sites.map(s=>{
+  const lp=s.passes[s.passes.length-1],a=assess(lp);
+  return `<div class="stat"><b>${lp?fmtHot(lp):'—'}</b><span>${s.name} · latest pass ${lp?lp.date:'—'} · verdict ${a[0]} · mean ${lp?fmtMean(lp):'—'} (${fmtSigma(lp||{})}) · normal swing ${s.noise_floor==null?'—':(+s.noise_floor).toFixed(3)}</span></div>`}).join('');
+ // plain-words callouts: highest-sigma pass per site, honest wording
+ if(w)w.innerHTML=D.sites.map(s=>{
+  const cand=s.passes.filter(p=>p.sigma!=null).sort((x,y)=>y.sigma-x.sigma)[0]||s.passes[s.passes.length-1];
+  if(!cand)return `<div class="callout"><p><strong>${s.name}:</strong> — no readable pass. A flagged pass is a screening signal, not a confirmed bloom.</p></div>`;
+  const a=assess(cand);
+  return `<div class="callout"><p><strong>${s.name}:</strong> strongest pass ${cand.date} reads ${a[0].toLowerCase()} (${fmtSigma(cand)}). ${a[1]} A flagged pass is a screening signal, not a confirmed bloom.</p></div>`}).join('');
+ if(ps)ps.textContent=D.sites.map(s=>s.name+' · '+s.passes.length+' passes · '+s.start+' to '+s.end).join(' · ');
+ // evidence table: every pass, row click loads it in the hero
+ if(tb)tb.innerHTML=D.sites.flatMap(s=>s.passes.map(p=>{
+  const a=assess(p),si=D.sites.indexOf(s),pi=s.passes.indexOf(p),sel=(s===site&&p===pass)?' sel':'';
+  return `<tr data-s="${s.id}" data-i="${pi}" class="${sel}"><td>${p.date}</td><td>${s.name}</td><td>${fmtMean(p)}</td><td>${fmtSigma(p)}</td><td>${fmtHot(p)}</td><td>${fmtCloud(p)}</td><td class="verdict-${a[2]}">${a[0]}</td><td>${p.reasons&&p.reasons.length?'Unconfirmed — '+checkLabels(p):'Passed'}</td></tr>`}).join(''))||'<tr><td colspan="8">—</td></tr>';
+}
+document.addEventListener('click',e=>{const r=e.target.closest('#evidenceBody tr[data-s]');if(r&&D){select(r.dataset.s,+r.dataset.i);document.getElementById('explorer').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;
+ if(b.dataset.s)select(b.dataset.s);
+ else if(b.dataset.i!=null)select(site.id,+b.dataset.i);
+ else if(b.dataset.v){view=b.dataset.v;fill();texture();rise();panel()}});
+addEventListener('keydown',e=>{if(!D||!/Arrow(Left|Right)/.test(e.key))return;
+ const i=site.passes.indexOf(pass)+(e.key==='ArrowRight'?1:-1);if(i>=0&&i<site.passes.length)select(site.id,i)});
+$('#ex').addEventListener('input',e=>{ex=+e.target.value;if(mesh)heights(1)});
+// camera presets: compact buttons in the control bar (3D View / Top-Down / Reset)
+function setCam(kind){O.th=kind==='top'?0:-.45;O.ph=kind==='top'?.16:Math.PI/4;userZoom=false;O.r=fitR();place()}
+document.querySelectorAll('#camPresets button').forEach(b=>b.addEventListener('click',()=>setCam(b.dataset.cam)));
+
+// ---- orbit and hover
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';$('#tip').hidden=true;hoverLine.visible=false});
+addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
+cv.addEventListener('wheel',e=>{e.preventDefault();userZoom=true;O.r=clamp(O.r*(1+e.deltaY*.001),5,34);place()},{passive:false});
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2(),tip=$('#tip');
+cv.addEventListener('pointermove',e=>{
+ if(drag){O.th-=(e.clientX-drag.x)*.006;O.ph=clamp(O.ph-(e.clientY-drag.y)*.005,.15,1.5);drag={x:e.clientX,y:e.clientY};place();return}
+ if(!mesh)return;const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mp,cam);
+ const hit=ray.intersectObject(mesh)[0];if(!hit){tip.hidden=true;hoverLine.visible=false;return}
+ const col=Math.min(site.w-1,Math.floor(hit.uv.x*site.w)),row=Math.min(site.h-1,Math.floor((1-hit.uv.y)*site.h)),i=row*site.w+col;
+ const[W,Sb,E,N]=site.bbox,k=pass._c[i];let t;
+ const lat=N-(row+.5)/site.h*(N-Sb),lon=W+(col+.5)/site.w*(E-W),iKey=siteKey(site);
+ if(!k){t='<b>Land, cloud or masked pixel</b><span>No water reading here.</span>';hoverLine.visible=false}
+ else{const v=pass._n[i]/1e3,md=site._m[i],d=md===NO?'':` (${v-md/1e3>=0?'+':''}${(v-md/1e3).toFixed(3)} vs season median)`;
+  t=`<b>Proxy ${v.toFixed(3)}${d}</b><span>${NOTE[k]}</span>`;
+  // drop-line from this surface point straight down to the base grid plane (y=0)
+  const hp=hoverGeo.attributes.position.array;
+  hp[0]=hit.point.x;hp[1]=hit.point.y;hp[2]=hit.point.z;hp[3]=hit.point.x;hp[4]=0;hp[5]=hit.point.z;
+  hoverGeo.attributes.position.needsUpdate=true;hoverLine.visible=true}
+ const dk=k?kmFromIntake(lat,lon):null;
+ t+=`<small>about ${lat.toFixed(3)}°N, ${lon.toFixed(3)}°E${dk!=null&&iKey?` · ≈${dk.toFixed(1)} km from ${INTAKES[iKey].label}`:''}</small>`;
+ tip.innerHTML=t;tip.hidden=false;tip.style.left=Math.min(e.clientX+16,innerWidth-290)+'px';tip.style.top=Math.min(e.clientY+16,innerHeight-110)+'px'});
+cv.addEventListener('pointerleave',()=>{tip.hidden=true;hoverLine.visible=false});
+
+// ---- start
+// ---- Section 04 dock: move the same canvas + control bar into Section 04 when it nears the viewport, and back to the hero when scrolled away (one renderer, one scene, no second canvas)
+let docked=false,heroStageEl,heroCtrlEl,dockStageEl,dockCtrlEl,io=null,heroCtrlHome=null;
+function setDock(on){if(on===docked||!heroStageEl||!dockStageEl)return;docked=on;
+ if(on){heroStageEl.style.minHeight=heroStageEl.offsetHeight+'px';
+  if(cv.parentNode!==dockStageEl)dockStageEl.appendChild(cv);
+  dockCtrlEl.appendChild(heroCtrlEl);}
+ else{heroStageEl.style.minHeight='';
+  if(cv.parentNode!==heroStageEl)heroStageEl.insertBefore(cv,heroStageEl.firstChild);
+  if(heroCtrlHome&&heroCtrlEl.parentNode!==heroCtrlHome)heroCtrlHome.appendChild(heroCtrlEl);}
+ size();if(!userZoom&&site){O.r=fitR();place()} requestAnimationFrame(size);}
+function initDock(){heroStageEl=$('.hero-stage');heroCtrlEl=$('.explorer-controls');dockStageEl=$('#dockStage');dockCtrlEl=$('#dockControls');heroCtrlHome=heroCtrlEl?heroCtrlEl.parentNode:null;
+ if(!heroStageEl||!dockStageEl||!('IntersectionObserver'in window))return;
+ io=new IntersectionObserver(es=>{es.forEach(e=>{const r=dockStageEl.getBoundingClientRect(),near=r.top<innerHeight*.82&&r.bottom>0;if(near&&!docked)setDock(true);else if(!near&&docked)setDock(false)})},{rootMargin:'-10% 0px -10% 0px',threshold:0});
+ io.observe(dockStageEl);}
+function start(d){D=d;previewMode=false;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=true;view='sat';select(D.sites[0].id);if(!docked)initDock()}
+if(EMBEDDED&&EMBEDDED.sites&&EMBEDDED.sites.length)start(EMBEDDED);
+else{previewMode=true;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=false;story();if(!mesh){buildGridFrame();previewWave()}}
+async function loadFile(file){try{const d=JSON.parse(await file.text());if(d&&d.sites&&d.sites.length)start(d);else alert('That file is not a Bloom Watch data file.')}catch(x){alert('That file is not a Bloom Watch data file.')}}
+$('#file').addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0])});
+const _fp=$('#filePreview');if(_fp)_fp.addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0])});
+</script>
+</body>
+</html>

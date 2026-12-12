@@ -19,3 +19,7 @@ bloom-watch.zip
 # local design drafts and UI review screenshots
 redesign/
 review/
+# Bloom Watch generated screenshots and data cache
+bw-*.png
+bw-polish-*.png
+bloom_data.json
