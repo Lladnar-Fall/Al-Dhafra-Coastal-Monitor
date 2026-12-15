@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero-stage{position:relative;flex:1 1 auto;min-height:340px;overflow:hidden;width:100%}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;z-index:0}
 .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,10,15,.82) 0%,rgba(5,10,15,.45) 42%,rgba(5,10,15,.08) 70%,rgba(5,10,15,0) 86%),linear-gradient(0deg,rgba(5,10,15,.9) 0%,rgba(5,10,15,.55) 36%,rgba(5,10,15,.18) 62%,rgba(5,10,15,0) 84%)}
-.hero-copy-wrap{position:absolute;left:28px;bottom:26px;z-index:3;max-width:min(560px,calc(100% - 56px));pointer-events:none}
+.hero-copy-wrap{position:absolute;left:28px;top:24px;bottom:26px;z-index:3;max-width:min(560px,calc(100% - 56px));pointer-events:none;padding-top:32px;box-sizing:border-box}
 .hero-copy{background:linear-gradient(90deg,rgba(5,10,15,.66),rgba(5,10,15,.22) 72%,rgba(5,10,15,0));border-radius:12px;padding:14px 18px 14px 14px}
 .hero-copy{position:static;max-width:100%;text-shadow:0 1px 14px rgba(0,0,0,.7)}
 .hero-copy h1 em{font-style:italic;color:var(--amber)}
@@ -69,11 +69,11 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 .surface-key .sk-dots i{width:11px;height:11px;border-radius:50%;background:var(--dot);border:1px solid rgba(255,255,255,.4);flex:0 0 auto}
 /* Section 04 dock: same live canvas docks here on scroll (new layout rules only; no existing style changed) */
 .explorer-dock{margin:22px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050a0f}
-#dockStage{position:relative;height:min(58vh,540px);min-height:320px;width:100%}
+#dockStage{position:relative;height:440px;width:100%}
 #dockStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #dockControls:empty{display:none}
 #dockControls .explorer-controls{border-top:1px solid var(--line)}
-@media(max-width:700px){#dockStage{height:420px;min-height:420px}}
+@media(max-width:700px){#dockStage{height:320px;min-height:320px}}
 #tools{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 #tl{flex:1 1 300px}
 #views{display:flex;gap:4px}#views button{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#050a0fb8}
@@ -174,10 +174,6 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
 <main>
 <!-- 04 / Live 3D explorer: full-viewport 3D hero, controls docked below it -->
 <section id="explorer" class="hero" aria-label="Live 3D explorer">
- <div class="surface-key" role="note" aria-label="How to read this 3D surface">
-  <p class="sk-cap"><strong>How to Read This 3D Surface:</strong> Height = chlorophyll / anomaly strength (NDCI) from Sentinel-2 satellite pixels — taller peaks mean stronger bloom-like signals near the intake.</p>
-  <ul class="sk-dots"><li><i style="--dot:#b59872" aria-hidden="true"></i>Tan = Land/Shoreline</li><li><i style="--dot:#14919b" aria-hidden="true"></i>Low Teal = Clear Water</li><li><i style="--dot:#f08a4b" aria-hidden="true"></i>Tall Amber/Coral Peaks = Elevated Signal</li></ul>
- </div>
  <div class="hero-stage">
   <canvas id="c" aria-label="3D view of the water surface for the selected satellite pass"></canvas>
   <p class="fig-tag">Fig. 00 — Satellite water surface · Drag to steer</p>
@@ -185,9 +181,9 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy-wrap">
    <div class="hero-copy">
-    <p class="eyebrow">Sentinel-2 · Mirfa &amp; Shuweihat · Al Dhafra, UAE</p>
+    <p class="eyebrow">Sentinel-2 · Mirfa &amp; Shuweihat · Mussafah calibration benchmark · Al Dhafra, UAE</p>
     <h1>Coastal water, watched <em>pass by pass.</em></h1>
-    <p>Satellite screening of coastal water near Al Dhafra’s desalination intakes at Mirfa and Shuweihat, one clear pass at a time. The 3D surface height shows chlorophyll signal strength (NDCI) near the intake — taller peaks mean a stronger bloom-like signal. A flagged pass is a screening signal, not a confirmed bloom.</p>
+    <p>Satellite screening of coastal water near Al Dhafra’s desalination intakes at Mirfa and Shuweihat, benchmarked against the Mussafah calibration site, one clear pass at a time. The 3D surface height shows chlorophyll signal strength (NDCI) near the intake — taller peaks mean a stronger bloom-like signal. A flagged pass is a screening signal, not a confirmed bloom.</p>
     <a class="descend" href="#problem">Descend ↓</a>
    </div>
   </div>
@@ -565,7 +561,7 @@ function panel(){
  $('#legwrap').hidden=view==='sat';
  const[a,b,k,act]=assess(pass),sg=pass.sigma==null?'n/a':(pass.sigma>=0?'+':'')+pass.sigma.toFixed(1)+'σ';
  let _n2=0,_n3=0;if(pass._c)for(let i=0;i<pass._c.length;i++){if(pass._c[i]===2)_n2++;else if(pass._c[i]===3)_n3++}
- const signalType=(!_n2&&!_n3)?'No elevated patch':(_n3>_n2?'Bright / turbid water (likely shallow sand or sediment)':'Low-turbidity water (consistent with pigment, unconfirmed)');
+ const signalType=(!_n2&&!_n3)?'No elevated patch':(_n3>_n2?'High-turbidity (sediment/sand)':'Low-turbidity (pigment-like)');
  $('#when').textContent=`${site.name}, ${new Date(pass.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`;
  const _pImg=$('#passImg');if(_pImg){_pImg.src=pass.rgb || '';_pImg.style.display=pass.rgb?'block':'none';const _pNote=$('#passImgNote');if(_pNote)_pNote.style.display=pass.rgb?'':'none';}
  $('#verdict').className=k;$('#verdict').textContent=a;$('#why').textContent=b;
@@ -598,7 +594,7 @@ function story(){
  // big-number stat blocks: one per site-season, latest pass + season swing
  if(g)g.innerHTML=D.sites.map(s=>{
   const lp=s.passes[s.passes.length-1],a=assess(lp);
-  return `<div class="stat"><b>${lp?fmtHot(lp):'—'}</b><span><span class="stat-role">${siteRole(s)}</span> · ${s.name} · latest pass ${lp?lp.date:'—'} · verdict ${a[0]} · mean ${lp?fmtMean(lp):'—'} (${fmtSigma(lp||{})}) · normal swing ${s.noise_floor==null?'—':(+s.noise_floor).toFixed(3)}</span></div>`}).join('');
+  return `<div class="stat"><b>${lp?fmtHot(lp):'—'} <small style="font-size:14px;color:var(--mute);font-family:Inter,sans-serif">elevated water</small></b><span><span class="stat-role">${siteRole(s)}</span> · ${s.name} · latest pass ${lp?lp.date:'—'} · verdict ${a[0]} · mean ${lp?fmtMean(lp):'—'} (${fmtSigma(lp||{})}) · normal swing ${s.noise_floor==null?'—':(+s.noise_floor).toFixed(3)}</span></div>`}).join('');
  // plain-words callouts: highest-sigma pass per site, honest wording
  if(w){const _summary='<div class="callout"><p><strong>Calibration proof:</strong> Across the 2022 and 2024 seasons, open coastal intakes at Mirfa and Shuweihat show no confirmed bloom events, while the exact same screening pipeline flags persistent, low-turbidity pigment signals (+2.0σ to +2.1σ) in Mussafah South Channel—where EAD recorded 12 of 14 algal bloom incidents in 2022.</p></div>';
  w.innerHTML=_summary+D.sites.map(s=>{
@@ -650,7 +646,8 @@ cv.addEventListener('pointerleave',()=>{tip.hidden=true;hoverLine.visible=false}
 
 // ---- start
 // ---- Section 04 dock: move the same canvas + control bar into Section 04 when it nears the viewport, and back to the hero when scrolled away (one renderer, one scene, no second canvas)
-let docked=false,heroStageEl,heroCtrlEl,dockStageEl,dockCtrlEl,io=null,heroCtrlHome=null;
+let docked=false,heroStageEl,heroCtrlEl,dockStageEl,dockCtrlEl,io=null,heroCtrlHome=null,dockBound=false,dockTick=false;
+function refreshRenderer(){size();if(site){if(!userZoom)O.r=fitR();place()}requestAnimationFrame(()=>{size();if(site){if(!userZoom)O.r=fitR();place()}})}
 function setDock(on){if(on===docked||!heroStageEl||!dockStageEl)return;docked=on;
  if(on){heroStageEl.style.minHeight=heroStageEl.offsetHeight+'px';
   if(cv.parentNode!==dockStageEl)dockStageEl.appendChild(cv);
@@ -658,14 +655,17 @@ function setDock(on){if(on===docked||!heroStageEl||!dockStageEl)return;docked=on
  else{heroStageEl.style.minHeight='';
   if(cv.parentNode!==heroStageEl)heroStageEl.insertBefore(cv,heroStageEl.firstChild);
   if(heroCtrlHome&&heroCtrlEl.parentNode!==heroCtrlHome)heroCtrlHome.appendChild(heroCtrlEl);}
- size();if(!userZoom&&site){O.r=fitR();place()} requestAnimationFrame(size);}
-function initDock(){heroStageEl=$('.hero-stage');heroCtrlEl=$('.explorer-controls');dockStageEl=$('#dockStage');dockCtrlEl=$('#dockControls');heroCtrlHome=heroCtrlEl?heroCtrlEl.parentNode:null;
- if(!heroStageEl||!dockStageEl||!('IntersectionObserver'in window))return;
- io=new IntersectionObserver(es=>{es.forEach(e=>{const r=dockStageEl.getBoundingClientRect(),near=r.top<innerHeight*.82&&r.bottom>0;if(near&&!docked)setDock(true);else if(!near&&docked)setDock(false)})},{rootMargin:'-10% 0px -10% 0px',threshold:0});
- io.observe(dockStageEl);}
+ refreshRenderer();}
+function dockNear(){if(!dockStageEl)return false;const r=dockStageEl.getBoundingClientRect();return r.top<innerHeight+250&&r.bottom>0}
+function checkDock(){const near=dockNear();if(near!==docked)setDock(near)}
+function onScrollDock(){if(dockTick)return;dockTick=true;requestAnimationFrame(()=>{dockTick=false;checkDock()})}
+function initDock(){if(dockBound)return;heroStageEl=$('.hero-stage');heroCtrlEl=$('.explorer-controls');dockStageEl=$('#dockStage');dockCtrlEl=$('#dockControls');heroCtrlHome=heroCtrlEl?heroCtrlEl.parentNode:null;
+ if(!heroStageEl||!dockStageEl||!heroCtrlEl||!dockCtrlEl)return;dockBound=true;
+ if('IntersectionObserver'in window){io=new IntersectionObserver(()=>checkDock(),{rootMargin:'250px 0px 250px 0px',threshold:0});io.observe(dockStageEl);const sec=$('#explorer-details');if(sec)io.observe(sec);}
+ addEventListener('scroll',onScrollDock,{passive:true});addEventListener('resize',onScrollDock);checkDock();}
 function start(d){D=d;previewMode=false;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=true;view='sat';select(D.sites[0].id);if(!docked)initDock()}
 if(EMBEDDED&&EMBEDDED.sites&&EMBEDDED.sites.length)start(EMBEDDED);
-else{previewMode=true;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=false;story();if(!mesh){buildGridFrame();previewWave()}}
+else{previewMode=true;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=false;story();if(!mesh){buildGridFrame();previewWave()}initDock()}
 async function loadFile(file){try{const d=JSON.parse(await file.text());if(d&&d.sites&&d.sites.length)start(d);else alert('That file is not a Bloom Watch data file.')}catch(x){alert('That file is not a Bloom Watch data file.')}}
 $('#file').addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0])});
 const _fp=$('#filePreview');if(_fp)_fp.addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0])});
