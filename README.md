@@ -76,12 +76,14 @@ polygon, swap it in — nothing else in the pipeline changes.
 ## Run the app
 
 ```bash
-# one-off: build the front end
-cd web && npm install && npm run build && cd ..
-
-# serve the API, the images and the built screens
-.venv/bin/python -m uvicorn server:app --host 0.0.0.0 --port 8000
+# export the standalone 3D page (index.html with the data embedded)
+.venv/bin/python export_site.py --start 2024-07-01 --end 2024-10-01
 ```
+
+This writes `bloom_data.json` and `index.html` at the repository root, built
+from `site_template.html`. The embedded data is a snapshot; re-run the command
+when you want newer passes. Open `index.html` directly in a browser, or serve
+the folder with any static file server.
 
 Then open `http://localhost:8000`. The server computes nothing: it hands over
 what `report` wrote and can re-run the current report from the "Check for new
@@ -89,7 +91,10 @@ satellite observations" button (`POST /api/refresh`, about 20–60 seconds).
 That button exists **only in this local application**: the published copy is a
 static snapshot that cannot run the pipeline (see *Publish a public copy*).
 The Milestone 3 two-person test script is in [USER_TESTING.md](USER_TESTING.md),
-and the demonstration runbook is in [DEMO.md](DEMO.md).
+and the demonstration runbook is in [DEMO.md](DEMO.md). The old React front
+end still works as a local dashboard from `v1-dashboard/` (`npm install`,
+`npm run build`, then `uvicorn server:app`), but the deployed page is now the
+standalone 3D page built by `export_site.py`.
 
 | report file | shown as |
 |---|---|
@@ -116,8 +121,8 @@ than compare the pass with the wrong months.
 ## `report`: the file the app reads
 
 `report` runs the pipeline for the monitored sites, writes `data/sites.json` plus
-one card image per site, and decides the status there. The web app renders the
-result and re-derives no thresholds.
+one card image per site, and decides the status there. The v1 dashboard in
+`v1-dashboard/` renders the result and re-derives no thresholds.
 
 ```bash
 # current conditions: newest clear pass, assessed only if it is recent
@@ -343,7 +348,7 @@ and it is the one the numbers support.
   noise floor.
 - The four statuses from `classify`, the current/historical labelling, the
   seasonal baselines, the refresh endpoint, and the static snapshot publish.
-- The three screens, both data modes, the map's tile-failure fallback, and the
+- The v1 dashboard in `v1-dashboard/`, both data modes, the map's tile-failure fallback, and the
   no-hot-pixel path covered by `tests/test_assess_pass.py`.
 
 ### Implemented but not validated
@@ -404,22 +409,23 @@ slide.
 
 ## Publish a public copy
 
-The server computes nothing, so a published copy is a snapshot: the same two
-report JSONs, the same card images and the same built screens, served from a
-static Worker.
+The published copy is the standalone 3D page. `export_site.py` builds
+`index.html` at the repository root with the satellite data embedded, and
+`node deploy/build.mjs` copies that one file into `deploy/public/index.html`.
+No npm build is needed.
 
 ```bash
-cd web && npm run build && cd ..
-node deploy/build.mjs        # -> deploy/public/ and deploy/worker.js
+.venv/bin/python export_site.py --start 2024-07-01 --end 2024-10-01
+node deploy/build.mjs        # -> deploy/public/index.html and deploy/worker.js
 ```
 
-`deploy/worker.js` answers `/api/health`, `/api/sites` and `/api/sites/{id}`
-from the reports embedded at build time, serves the images under
-`/media/<mode>/img/` and falls through to the built front end. Its `/api/health` adds
-`"snapshot": true`, so the published copy replaces the refresh button with a
-"Snapshot · published analysis of <date, time>" line; the local server omits
-that flag and keeps the button. `POST /api/refresh` still returns 501 as a
-fallback if it is called directly.
+`deploy/worker.js` serves the static page from the assets directory and still
+answers `/api/health`, `/api/sites` and `/api/sites/{id}` from the reports
+embedded at build time, as a snapshot endpoint for anything that still calls
+them. The standalone page itself makes no API calls and needs no images.
+Its `/api/health` adds `"snapshot": true`, so any caller that shows a refresh
+button replaces it with a "Snapshot · published analysis of <date, time>" line.
+`POST /api/refresh` still returns 501 as a fallback if it is called directly.
 
 Public copy: <https://al-dhafra-coastal-monitor-bdrigf.freebuff.site>
 (refreshed only by regenerating the reports and deploying again).
