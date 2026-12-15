@@ -2,8 +2,8 @@
 __pycache__/
 *.pyc
 
-web/node_modules/
-web/dist/
+v1-dashboard/node_modules/
+v1-dashboard/dist/
 
 # the generated report and its card images are kept on purpose:
 # data/sites.json, data/historical/sites.json, data/img/, data/baselines/
@@ -23,3 +23,4 @@ review/
 bw-*.png
 bw-polish-*.png
 bloom_data.json
+submitted_v1/
