@@ -57,6 +57,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}dt{color:var(--mute)}dd{margin:0;text-align:right}
 ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li b{min-width:54px;font-weight:600}li.fail b{color:var(--red)}li.ok b{color:var(--teal)}
 #alert{white-space:pre-line;border-left:3px solid var(--amber);padding:2px 0 2px 12px;font-size:14px}
+#copyBriefing{margin-top:10px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#050a0fb8;font-size:13px}
+#copyBriefing:hover,#copyBriefing:focus-visible{border-color:var(--amber);color:var(--amber)}
+#copyBriefingStatus{margin-left:8px}
 .note{color:var(--mute);font-size:13px}
 .explorer-controls{position:relative;z-index:5;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:10px 28px 12px;background:rgba(11,20,30,.97);border-top:1px solid var(--line);width:100%}
 /* how-to-read bar: plain-words caption + 3-dot key above the 3D canvas (hero top and Section 04 header; same bar, two places) */
@@ -214,7 +217,7 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
    <section><dl id="stats"></dl></section>
    <section><h2>Satellite pass image (True Color)</h2><img id="passImg" alt="True-color Sentinel-2 satellite view of the selected pass" style="width:100%;border-radius:8px;border:1px solid var(--line);display:block"><p id="passImgNote" class="note">True-color Sentinel-2 view used to visually spot clouds, shallow sand, or sediment plumes.</p></section>
    <section><h2>Signal-quality checks</h2><ul id="checks"></ul></section>
-   <section><h2>What the operator would receive (mock, nothing is sent)</h2><div id="alert">—</div></section>
+   <section><h2>What the operator would receive (mock, nothing is sent)</h2><div id="alert">—</div><button type="button" id="copyBriefing">Copy briefing</button><span id="copyBriefingStatus" class="note" role="status"></span></section>
    <section class="note">The chlorophyll proxy (NDCI) is a spectral index, not a chlorophyll measurement. A flagged pass is a reason to look closer, not a confirmed bloom. Sentinel-2 passes about once a week.</section>
   </div>
  </div>
@@ -568,6 +571,7 @@ function panel(){
  $('#stats').innerHTML=`<dt>Average proxy</dt><dd>${pass.mean==null?'n/a':pass.mean.toFixed(3)}</dd><dt>Against this site’s season</dt><dd>${sg}</dd><dt>Water above ${site.ndci_min}</dt><dd>${(pass.hot_share*100).toFixed(0)}%</dd><dt>Signal type</dt><dd class="signal-type">${signalType}</dd><dt>Scene cloud cover</dt><dd>${pass.cloud==null?'n/a':pass.cloud+'%'}</dd><dt>Normal swing between passes</dt><dd>${site.noise_floor.toFixed(3)}</dd>`;
  $('#checks').innerHTML=Object.keys(CHK).map(k=>`<li class="${pass.flags[k]?'fail':'ok'}"><b>${pass.flags[k]?'Failed':'Passed'}</b><span>${CHK[k][0]}${pass.flags[k]?': '+CHK[k][1]:''}</span></li>`).join('');
  $('#alert').textContent=`To: plant operations duty engineer (example)\nSubject: ${a}, ${site.name}, satellite pass ${pass.date}\n\n${(pass.hot_share*100).toFixed(0)}% of clear water is above the chlorophyll-proxy threshold. ${b}\n\nSuggested action: ${act}\n\nThis is a satellite screening signal, not a confirmed bloom.`;
+ const _cs=$('#copyBriefingStatus');if(_cs)_cs.textContent='';
  // compact live readout in the hero (same pass values, — placeholders before data loads)
  const lw=$('#liveWhen'),lv=$('#liveVerdict'),lsi=$('#liveSite');
  if(lw)lw.textContent=pass.date;
@@ -608,7 +612,9 @@ function story(){
   const a=assess(p),si=D.sites.indexOf(s),pi=s.passes.indexOf(p),sel=(s===site&&p===pass)?' sel':'';
   return `<tr data-s="${s.id}" data-i="${pi}" class="${sel}"><td>${p.date}</td><td>${s.name}</td><td>${fmtMean(p)}</td><td>${fmtSigma(p)}</td><td>${fmtHot(p)}</td><td>${fmtCloud(p)}</td><td class="verdict-${a[2]}">${a[0]}</td><td>${p.reasons&&p.reasons.length?'Unconfirmed — '+checkLabels(p):'Passed'}</td></tr>`}).join(''))||'<tr><td colspan="8">—</td></tr>';
 }
-document.addEventListener('click',e=>{const r=e.target.closest('#evidenceBody tr[data-s]');if(r&&D){select(r.dataset.s,+r.dataset.i);document.getElementById('explorer').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+document.addEventListener('click',e=>{const r=e.target.closest('#evidenceBody tr[data-s]');if(r&&D){select(r.dataset.s,+r.dataset.i);document.getElementById('explorer-details').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+// copy briefing: copy the mock operator alert text (#alert) to the clipboard, with a brief Copied confirmation
+{const _cb=$('#copyBriefing'),_cs=$('#copyBriefingStatus');if(_cb)_cb.addEventListener('click',async()=>{const _t=$('#alert')?$('#alert').textContent:'';try{if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(_t);else{const _ta=document.createElement('textarea');_ta.value=_t;_ta.style.position='fixed';_ta.style.opacity='0';document.body.appendChild(_ta);_ta.select();document.execCommand('copy');_ta.remove()}if(_cs){_cs.textContent='Copied';setTimeout(()=>{_cs.textContent=''},2000)}}catch(x){if(_cs)_cs.textContent='Copy failed'}})}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;
  if(b.dataset.s)select(b.dataset.s);
  else if(b.dataset.i!=null)select(site.id,+b.dataset.i);
@@ -656,14 +662,14 @@ function setDock(on){if(on===docked||!heroStageEl||!dockStageEl)return;docked=on
   if(cv.parentNode!==heroStageEl)heroStageEl.insertBefore(cv,heroStageEl.firstChild);
   if(heroCtrlHome&&heroCtrlEl.parentNode!==heroCtrlHome)heroCtrlHome.appendChild(heroCtrlEl);}
  refreshRenderer();}
-function dockNear(){if(!dockStageEl)return false;const r=dockStageEl.getBoundingClientRect();return r.top<innerHeight+250&&r.bottom>0}
+function dockNear(){if(!dockStageEl)return false;const r=dockStageEl.getBoundingClientRect();return r.top<innerHeight*0.55&&r.bottom>140}
 function checkDock(){const near=dockNear();if(near!==docked)setDock(near)}
 function onScrollDock(){if(dockTick)return;dockTick=true;requestAnimationFrame(()=>{dockTick=false;checkDock()})}
 function initDock(){if(dockBound)return;heroStageEl=$('.hero-stage');heroCtrlEl=$('.explorer-controls');dockStageEl=$('#dockStage');dockCtrlEl=$('#dockControls');heroCtrlHome=heroCtrlEl?heroCtrlEl.parentNode:null;
  if(!heroStageEl||!dockStageEl||!heroCtrlEl||!dockCtrlEl)return;dockBound=true;
- if('IntersectionObserver'in window){io=new IntersectionObserver(()=>checkDock(),{rootMargin:'250px 0px 250px 0px',threshold:0});io.observe(dockStageEl);const sec=$('#explorer-details');if(sec)io.observe(sec);}
+ if('IntersectionObserver'in window){io=new IntersectionObserver(()=>checkDock(),{rootMargin:'0px',threshold:0});io.observe(dockStageEl);const sec=$('#explorer-details');if(sec)io.observe(sec);}
  addEventListener('scroll',onScrollDock,{passive:true});addEventListener('resize',onScrollDock);checkDock();}
-function start(d){D=d;previewMode=false;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=true;view='sat';select(D.sites[0].id);if(!docked)initDock()}
+function start(d){D=d;previewMode=false;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=true;view='sat';const _cur=D.sites.find(s=>s.passes&&s.passes.length&&s.passes[s.passes.length-1].date>='2026-01-01');select((_cur||D.sites[0]).id);if(!docked)initDock()}
 if(EMBEDDED&&EMBEDDED.sites&&EMBEDDED.sites.length)start(EMBEDDED);
 else{previewMode=true;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=false;story();if(!mesh){buildGridFrame();previewWave()}initDock()}
 async function loadFile(file){try{const d=JSON.parse(await file.text());if(d&&d.sites&&d.sites.length)start(d);else alert('That file is not a Bloom Watch data file.')}catch(x){alert('That file is not a Bloom Watch data file.')}}
