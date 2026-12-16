@@ -100,7 +100,7 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 .hist-badge{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--amber);border-radius:999px;background:#f08a4b1a;color:#ffd9bd;font:600 10px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
 .live-readout .hist-badge{margin-left:0}
 .stat .stat-role{color:var(--amber);font-weight:600}
-#stats dd.signal-type{max-width:36ch}
+#stats{grid-template-columns:minmax(135px,1fr) minmax(145px,1.2fr);align-items:baseline}#stats dd.signal-type{max-width:36ch}
 #tip{position:fixed;pointer-events:none;max-width:270px;background:#050a0ff5;border:1px solid var(--line);border-radius:6px;padding:8px 11px;font-size:13px;z-index:60}
 #tip b{display:block}#tip span{display:block;color:var(--mute);margin-top:2px}#tip small{display:block;margin-top:4px;opacity:.6}
 #empty{position:fixed;inset:0;display:grid;place-content:center;gap:12px;text-align:center;padding:24px;background:var(--bg);z-index:50}
@@ -108,7 +108,7 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 #empty p{max-width:46ch;margin:0 auto;color:var(--mute)}
 #empty[hidden]{display:none}
 /* Step 2 scroll sections */
-.story-section{background:var(--bg2);border-top:1px solid var(--line);padding:72px 28px 84px;scroll-margin-top:64px}
+.story-section{background:var(--bg2);border-top:1px solid var(--line);padding:72px 28px 84px;scroll-margin-top:var(--nav-h,104px)}
 .story-section.alt{background:var(--bg)}
 .story-inner{max-width:980px;margin:0 auto}
 .story-section h3{font:600 clamp(26px,3.4vw,40px)/1.15 "Playfair Display",Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
@@ -153,11 +153,17 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
  .fig-tag{left:16px;top:12px}
 }
 @media(max-width:700px){
- .hero-stage{min-height:560px}
- .live-readout{right:16px;bottom:auto;top:44px;max-width:calc(100% - 32px)}
+ .hero-stage{height:340px;min-height:340px}
+ .hero-copy-wrap,.live-readout{position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:100%;margin:0 0 10px;pointer-events:auto}
+ .live-readout{margin-bottom:12px}
  #previewBadge{right:16px;top:126px;max-width:calc(100% - 32px);text-transform:none;letter-spacing:0}
- .hero-copy-wrap{bottom:auto;top:158px}
  #topnav .nav-status{display:none}
+ .explorer-controls{flex-wrap:wrap;gap:8px 12px;padding:10px 16px 12px}
+ #tools{flex-wrap:wrap;gap:8px 12px}
+ #views,#camPresets{flex-wrap:wrap;gap:4px}
+ #views button,#camPresets button{padding:8px 12px;min-height:36px}
+ #tl{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;gap:6px;flex:1 1 100%}
+ #tl button{min-width:44px;padding:6px 4px;min-height:44px}
 }
 </style>
 </head>
@@ -177,12 +183,7 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
 <main>
 <!-- 04 / Live 3D explorer: full-viewport 3D hero, controls docked below it -->
 <section id="explorer" class="hero" aria-label="Live 3D explorer">
- <div class="hero-stage">
-  <canvas id="c" aria-label="3D view of the water surface for the selected satellite pass"></canvas>
-  <p class="fig-tag">Fig. 00 — Satellite water surface · Drag to steer</p>
-  <div id="previewBadge" hidden>Preview Mode — Run <code>export_site.py</code> to load Sentinel-2 pass · <label>open bloom_data.json<input id="filePreview" type="file" accept=".json" hidden></label></div>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <div class="hero-copy-wrap">
+ <div class="hero-copy-wrap">
    <div class="hero-copy">
     <p class="eyebrow">Sentinel-2 · Mirfa &amp; Shuweihat · Mussafah calibration benchmark · Al Dhafra, UAE</p>
     <h1>Coastal water, watched <em>pass by pass.</em></h1>
@@ -195,6 +196,11 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
    <b id="liveWhen">—</b>
    <span class="lr-row"><span class="lr-site" id="liveSite">—</span><span class="lr-verdict" id="liveVerdict">—</span><span id="liveHist" class="hist-badge" hidden>—</span></span>
   </div>
+ <div class="hero-stage">
+  <canvas id="c" aria-label="3D view of the water surface for the selected satellite pass"></canvas>
+  <p class="fig-tag">Fig. 00 — Satellite water surface · Drag to steer</p>
+  <div id="previewBadge" hidden>Preview Mode — Run <code>export_site.py</code> to load Sentinel-2 pass · <label>open bloom_data.json<input id="filePreview" type="file" accept=".json" hidden></label></div>
+  <div class="hero-shade" aria-hidden="true"></div>
  </div>
  <div class="explorer-controls">
   <div id="tools"><div id="views"></div><div id="camPresets" role="group" aria-label="Camera views"><button type="button" data-cam="3d">3D View</button><button type="button" data-cam="top">Top-Down</button><button type="button" data-cam="reset">Reset</button></div><label>Height <input id="ex" type="range" min="0" max="1.8" step=".05" value="0.85" aria-label="Height exaggeration"></label><span id="legwrap"><span id="leg"></span></span></div>
@@ -316,8 +322,9 @@ const VIEWS=[['sat','True Color'],['idx','Algae Signal'],['chg','vs. Season']];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---- three.js scene
-const cv=$('#c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+const cv=$('#c');let R=null,webglOk=true;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){webglOk=false}
+if(!webglOk){const _fb=document.createElement('div');_fb.style.cssText='position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;color:var(--mute);font:14px/1.5 Inter,system-ui,sans-serif;z-index:6;background:var(--bg)';_fb.textContent='3D view is not available: this browser does not support WebGL. The pass details, evidence table and satellite image below still work.';(cv.parentNode||document.querySelector('.hero-stage')||document.body).appendChild(_fb)}
+if(R){R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding}
 const S=new THREE.Scene();S.background=new THREE.Color(0x050a0f);S.fog=new THREE.FogExp2(0x050a0f,0.012);
 const cam=new THREE.PerspectiveCamera(40,1,.1,140),O={th:-.45,ph:Math.PI/4,r:19};
 // brighter rig: hemisphere + ambient lift shadows, key + fill directionals model the relief, rim light separates the patch from the dark page
@@ -410,11 +417,11 @@ function buildGridFrame(){ // thin coordinate grid + border frame under the wate
  S.add(g);gridFrame=g}
 function fitR(){if(!site)return 19;const rad=Math.hypot(10,10*site.h/site.w)/2,vF=cam.fov*Math.PI/180,hF=2*Math.atan(Math.tan(vF/2)*cam.aspect);return rad/Math.sin(Math.min(vF,hF)/2)*1.02}
 function place(){cam.position.set(O.r*Math.sin(O.ph)*Math.sin(O.th),O.r*Math.cos(O.ph),O.r*Math.sin(O.ph)*Math.cos(O.th));cam.lookAt(0,0.2,0)} // centered in the right hero column
-function size(){const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(site&&!userZoom){O.r=fitR();place()}}
+function size(){if(!R)return;const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(site&&!userZoom){O.r=fitR();place()}}
 addEventListener('resize',size);size();place();
 // gentle water shimmer: tiny sine offset on water vertices only, added on top of baseZ (data heights/ex scale unchanged)
 function applyWave(t){if(!geo||!baseZ)return;const p=geo.attributes.position.array,hasC=!!(pass&&pass._c);for(let i=0;i<baseZ.length;i++){const isWater=hasC?!!pass._c[i]:true;p[i*3+2]=baseZ[i]+(isWater&&!previewMode?0.010*Math.sin(p[i*3]*2.1+t*1.6)+0.008*Math.sin(p[i*3+1]*2.7-t*1.2):(isWater?0.018*Math.sin(p[i*3]*1.6+t*1.25)+0.014*Math.cos(p[i*3+1]*1.9-t):0))}geo.attributes.position.needsUpdate=true}
-(function loop(now){requestAnimationFrame(loop);if(mesh&&!reduce&&baseZ)applyWave((now||0)*.001);R.render(S,cam)})();
+(function loop(now){requestAnimationFrame(loop);if(!R)return;if(mesh&&!reduce&&baseZ)applyWave((now||0)*.001);try{R.render(S,cam)}catch(e){}})();
 function previewWave(){ // null BLOOM_DATA fallback: a plain ocean-blue wave surface so the template is never a black square (no data values are shown)
  const w=42,h=30,W=10,D=W*h/w;
  geo=new THREE.PlaneGeometry(W,D,w-1,h-1);
@@ -625,6 +632,9 @@ $('#ex').addEventListener('input',e=>{ex=+e.target.value;if(mesh)heights(1)});
 // camera presets: compact buttons in the control bar (3D View / Top-Down / Reset)
 function setCam(kind){O.th=kind==='top'?0:-.45;O.ph=kind==='top'?.16:Math.PI/4;userZoom=false;O.r=fitR();place()}
 document.querySelectorAll('#camPresets button').forEach(b=>b.addEventListener('click',()=>setCam(b.dataset.cam)));
+// keep --nav-h in sync with the sticky top bar so section scroll targets never clip under a wrapped nav
+function syncNavH(){const n=document.getElementById('topnav');if(n)document.documentElement.style.setProperty('--nav-h',Math.max(104,n.offsetHeight)+'px')}
+syncNavH();addEventListener('resize',syncNavH)
 
 // ---- orbit and hover
 cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';$('#tip').hidden=true;hoverLine.visible=false});
