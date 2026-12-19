@@ -319,8 +319,9 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
  <div class="story-inner">
   <p class="marker">01 / Problem</p>
   <h3>Desalination intakes need early warning.</h3>
-  <p>Algae and sediment can reach an intake with little notice. Mirfa and Shuweihat represent about 1.15 million m³/day of desalination capacity in Al Dhafra.</p>
-  <p>The page screens both intakes from Sentinel-2 passes every 6–7 days and checks water brightness, patch size and patch edge.</p>
+  <p>Algae and sediment can reach an intake with little notice. Mirfa and Shuweihat have about 1.15 million m³/day (Mirfa 1 and Shuweihat S1 and S2 combined) of desalination capacity in Al Dhafra.</p>
+  <p class="note">Source: EWEC statistical reports.</p>
+  <p>The page screens both intakes from Sentinel-2 passes, about one clear image a week (13 to 14 clear passes in 92 days in the 2024 test), and checks water brightness, patch size and patch edge.</p>
   <p id="problemStats" class="note"><!--SSR:problemStats--></p>
  </div>
 </section>
@@ -351,10 +352,11 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
    <li>A flagged pass is a screening signal, not a confirmed bloom.</li>
    <li>The page reads satellite colour, not a direct water measurement.</li>
    <li>Passes that fail quality checks show Insufficient Data.</li>
-   <li>Sentinel-2 passes about every 6–7 days, so fast changes can be missed.</li>
+   <li>Sentinel-2 gives about one clear image a week (13 to 14 clear passes in 92 days in the 2024 test), so fast changes can be missed.</li>
    <li>The operator alert is a mock.</li>
    <li>Screening does not test for toxins, bacteria or drinking-water safety.</li>
   </ul>
+  <p>Satellite images cannot show chemical contamination or tell whether intake water is safe. They only show where the water’s colour is unusual.</p>
   <h4>Next steps</h4>
   <ul class="plain-list">
    <li>High Concern: take a water sample near the intake.</li>
@@ -373,7 +375,7 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
    <dt>Sigma (σ)</dt><dd>Distance from the site’s seasonal median, in noise-floor units. Shown as “swings” in the main view.</dd>
    <dt>Noise floor</dt><dd>Normal pass-to-pass swing at a site. Shown as “normal swing”.</dd>
    <dt>Statuses</dt><dd>High Concern: σ ≥ +2 after quality checks pass. Needs Review: σ ≥ +1. Normal: below +1. Insufficient Data: under 1,500 clear water pixels or a failed quality check.</dd>
-   <dt>Method and sources</dt><dd>EAD Annual Report 2022, Marine Water Quality (p. 64); EAD, Harmful Algal Blooms in Abu Dhabi Emirate (2020); 2024 backtest in this repo; capacity (~1.15 million m³/day) is approximate.</dd>
+   <dt>Method and sources</dt><dd>EAD Annual Report 2022, Marine Water Quality (p. 64); EAD, Harmful Algal Blooms in Abu Dhabi Emirate (2020); 2024 backtest in this repo; capacity is about 1.15 million m³/day (Mirfa 1 and Shuweihat S1 and S2 combined; EWEC statistical reports) and is approximate.</dd>
   </dl>
  </div>
 </section>
