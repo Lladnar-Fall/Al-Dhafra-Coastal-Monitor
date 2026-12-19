@@ -68,3 +68,39 @@ Fill in only during and after real sessions. Leave blank until then.
 List only the points where **both** testers hesitated, or where one tester formed
 a wrong belief about safety or confirmation. Fix those before adding any feature.
 Do not rewrite copy that only one tester stumbled on.
+
+## Test results (Milestone 3)
+
+Three people tried the site during the Milestone 3 testing period (before 15 December 2026) and gave written feedback. The recording and written feedback were submitted with Milestone 3.
+
+| Tester | Relation to the problem |
+|---|---|
+| Software engineering student | General user with a technical background. Does not work in water or desalination. |
+| Molecular and computational biologist | Scientific background in biology and data. Does not work at a desalination plant. |
+| Quality assurance senior specialist | Reviews software for defects and clarity. Does not work in water or desalination. |
+
+None of the three works at a desalination plant, so these results say whether the site is clear and works. They do not show that plant operators would use it. Testing with plant staff is still to do.
+
+### What they said, and what I did
+
+| Tester | Feedback | What I did | Commit |
+|---|---|---|---|
+| Student | The page works and the 3D view works, but there is too much text | Cut the page text by about half | f16e5cb |
+| Student | Too much jargon for people without context | Replaced technical terms with plain words, kept them in a Details section | f16e5cb |
+| Student | Show the product instead of explaining it, put more emphasis on the 3D view | Put the 3D view first with one line of context. I kept a short explanation below, because judges and new users still need to know what they are looking at | f16e5cb |
+| Student | Wanted more colour from algal blooms | Stronger colours for water that is unusual for the season, with a colour key. I did not label it as a bloom, because the tool cannot confirm one | 389f133 |
+| Biologist | Add that satellite images cannot prove chemical contamination or show whether intake water is safe | Added this to the Limits section | 07fb9d7 |
+| Biologist | Make the historical comparison, the anomaly checks and the colours easy to spot | Moved the season comparison and quality-check result next to the 3D view, added a "most unusual pass" button and timeline markers for passes that failed checks | 389f133 |
+| Biologist | Tidy the card layout and remove the extra "in plain words" labels | Removed the labels and aligned the cards | f16e5cb |
+| QA specialist | Sections showed "—" instead of values, and the phrase "what the evidence says" was unclear | Put the real values in the page, added a loading and error state, and changed the heading | d7091f8, f16e5cb |
+| QA specialist | The top navigation looked clipped | Fixed the header so it fits at every width | d7091f8 |
+| QA specialist | The "screening signal, not a confirmed bloom" warning was repeated in at least five places | Now shown once near the top and once in Limits | f16e5cb |
+| QA specialist | The capacity figure and the satellite revisit wording needed a source or consistent wording | One wording for the revisit time, and a source note for the capacity figure | 07fb9d7 |
+| QA specialist | The site did not work on a phone | Fixed the layout so the 3D view and controls fit phone screens | d7091f8 |
+
+### What I learned
+
+- The first version explained too much and showed too little. Testers wanted to see the product first.
+- Plain wording matters more than I expected. People outside the field did not understand terms I took for granted.
+- Repeating a warning many times made it less clear, not safer.
+- Testing on a phone found a problem I had not seen on my own screen.
