@@ -30,7 +30,7 @@ Reliability checks: dark water / broad smooth wash / no patch edge
 Status: Normal | Needs Review | High Concern | Insufficient Data
         |
         v
-data/sites.json  ->  web app + 3D water view + timeline + example operator alert
+export_site.py  ->  bloom_data.json  ->  single page (3D water view + timeline + example operator alert)
 ```
 
 A pass that fails a reliability check can never be High Concern. A pass scored against a baseline from another season, or with too little clear water, becomes Insufficient Data.
@@ -39,7 +39,7 @@ A pass that fails a reliability check can never be High Concern. A pass scored a
 
 - Pipeline: `bloom_watch.py` with four commands (`probe`, `baseline`, `diagnose`, `report`). `report` writes the file the app reads.
 - Run it locally: see "Try it yourself" in [README.md](README.md). Full method, status rules and results: [docs/methods.md](docs/methods.md).
-- The public site is a static snapshot of a published analysis. The refresh button only works in a local run.
+- The public site is a static snapshot of a published analysis. The page has no refresh button. To show new passes, rerun the export and rebuild the page. The local API has `POST /api/refresh`, but the page does not call it.
 - Testing: [USER_TESTING.md](USER_TESTING.md), including what changed after tester feedback.
 
 ## Novelty
@@ -53,17 +53,24 @@ Satellite chlorophyll maps exist. What this adds, for desalination intakes in Al
 
 I am not aware of an existing tool that does all of this for the Mirfa and Shuweihat intakes, though I can't rule one out. EAD runs its own monitoring, and this is meant to add to it, not replace it.
 
+## Cost and operations
+
+- **Satellite and API cost: $0.** Free Copernicus Sentinel-2 L2A via Earth Search STAC, with no account or key.
+- **Hosting:** lightweight static snapshot (one self-contained page and a static Worker).
+- **Operation:** weekly use by plant operations or environmental monitoring staff as a pre-sampling screening aid.
+- **Not yet included:** automated alerting (no alerting infrastructure or cost yet).
+
 ## What is real, and what is not
 
 | Part | Status |
 |---|---|
 | Sentinel-2 imagery, masks, chlorophyll proxy, seasonal baselines | Real data, processed by the code in this repo |
 | Status rules and reliability checks | Real code, thresholds set from my own 2022 and 2024 tests |
-| "Historical demo" view | A real 2022 pass, replayed and labelled as not current conditions |
-| "Current" view | Real, but only if the newest clear pass is recent. Otherwise it shows Insufficient Data |
+| "Historical backtest" label | Applied to 2022 passes. These are real past passes, not current conditions |
+| "Current window" label | Applied to 2026 passes. Shows the real score for each pass, or Insufficient Data when there is too little clear water or the quality checks fail |
 | Operator alert | **Example only.** Nothing is sent to anyone |
 | Public website | A **static snapshot**. No live refresh |
-| Intake positions on the maps | Approximate, not checked on the ground |
+| Intake positions on the 3D view | Approximate, not checked on the ground |
 | Mussafah channel | Real data, used as a calibration site. It is in Abu Dhabi city, not Al Dhafra |
 | Validation against EAD incident records | **Not done.** Dated records were not available |
 

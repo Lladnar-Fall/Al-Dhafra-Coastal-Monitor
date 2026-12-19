@@ -6,7 +6,7 @@ It is a screening aid. It does not confirm algal blooms, and it does not replace
 
 ## The problem
 
-Desalination plants turn seawater into drinking water. Algal blooms (sudden growth of tiny algae that discolours the water) can clog their intakes. Abu Dhabi's Environment Agency (EAD) has recorded 268 bloom incidents in the emirate since 2002. Today, early warning mostly depends on someone noticing discoloured water and reporting it.
+Desalination plants turn seawater into drinking water. Algal blooms (sudden growth of tiny algae that discolours the water) can clog their intakes. Abu Dhabi's Environment Agency (EAD) investigated 268 harmful algal bloom incidents in the emirate from 2002 to 2018. Today, early warning mostly depends on someone noticing discoloured water and reporting it.
 
 ## Who it is for
 
@@ -30,7 +30,7 @@ Plant operations teams and environmental monitoring staff who decide where to lo
 
 The site also has a 3D view of the water surface, a timeline of satellite passes, and an example alert to an operator. The alert is a mock and nothing is sent.
 
-## What we found
+## What I found
 
 - **Mirfa and Shuweihat:** no convincing bloom in the summers of 2022 and 2024. The strongest-looking result turned out to be shallow water and a muddy plume, and the quality checks caught it.
 - **Mussafah channel** (in Abu Dhabi city, used only to test the method): a steady unusual signal, which the tool marks as Needs Review.
@@ -39,16 +39,15 @@ The site also has a 3D view of the water surface, a timeline of satellite passes
 ## What it cannot do
 
 - Satellite images cannot show chemical contamination or tell whether intake water is safe. They only show where the water's colour is unusual.
-- It has not been checked against EAD's individual incident records, because dated records were not available to us.
-- Positions of the plant intakes on the maps are approximate.
+- It has not been checked against EAD's individual incident records, because dated records were not available to me.
+- Positions of the plant intakes on the 3D view are approximate.
 
 ## Testing, and changes made after Milestone 3
 
 Three people tried the site and gave written feedback: a software engineering student, a molecular and computational biologist, and a quality-assurance senior specialist. None of them works at a desalination plant. Full feedback is in [USER_TESTING.md](USER_TESTING.md).
 
-What we changed because of it:
+What I changed because of it:
 
-<!-- Delete any line below that you did not actually do. -->
 - Cut the page text and replaced technical terms with plain words, and put the product first.
 - Showed the "screening signal, not a confirmed bloom" warning once at the top and once under limits, instead of in many places.
 - Made unusual water easier to see: stronger colours, a colour key, and a button that jumps to the most unusual pass.
@@ -73,7 +72,7 @@ python3 -m venv .venv
 
 Then open http://localhost:8000. On Windows, use `.venv\Scripts\pip` and `.venv\Scripts\python`.
 
-To check the report API instead, run `.venv/bin/python -m uvicorn server:app --host 0.0.0.0 --port 8000` and open http://localhost:8000/api/health. The API answers on `/api/health`, `/api/sites` and `/api/sites/{id}`. It does not serve a page, because there is no web build folder.
+To check the report API instead, run `.venv/bin/python -m uvicorn server:app --host 0.0.0.0 --port 8000` and open http://localhost:8000/api/health. The API answers on `/api/health`, `/api/sites`, `/api/sites/{id}` and `POST /api/refresh`. It does not serve a page, because there is no web build folder.
 
 ## More detail
 

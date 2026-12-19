@@ -7,9 +7,11 @@ sheet until real sessions have happened, and never invent feedback.
 
 ## Before the session
 
-1. Use the **local application** (`uvicorn server:app --host 0.0.0.0 --port 3000`
-   after `cd web && npm run build`), not the published snapshot: the published
-   copy has no refresh button, so the optional refresh task cannot be done there.
+1. Use the **local page** (run `python3 -m http.server 8000` in the repo root
+   and open `http://localhost:8000`), not the published snapshot. Both show the
+   same single page with the same embedded data. There is no `web/` folder, so
+   `cd web && npm run build` cannot run. The page has no refresh button, so skip
+   the refresh task.
 2. Open the app once yourself on desktop and phone and confirm both load.
 3. Have one phone and one desktop/laptop ready. The tester uses their own hands.
 4. Give the tester the URL and say nothing else about the interface.
@@ -34,7 +36,7 @@ sheet until real sessions have happened, and never invent feedback.
 | 4 | "Switch to the 2022 demonstration. What year is this data from, and is it showing today's conditions?" | Says 2022 / historical demonstration and explicitly **not** current conditions. |
 | 5 | "On the map, find Mussafah South Channel. What does it say, and what would you do next?" | Taps the pin or the list row, opens the detail panel/sheet, reads **Needs Review**, and reads the suggested action. Must not call it a confirmed bloom. |
 | 6 | "Is there anything that needs attention today? How would you know?" | Opens **Alerts**; reads the all-clear or the alert row and the "last check" time. Does not read "No alerts" as "water is safe". |
-| 7 | *(Local application only, optional)* "Check whether there is a newer satellite image. Tell me what the screen says while it works, and what it says when it finishes." | Reads the checking message, notices the button is unavailable while running, then reads the success or failure message. Skip this task entirely on the published snapshot. |
+| 7 | *(Not available: the page has no refresh button.)* Skip this task. | No refresh button exists on the page, local or published. |
 | 8 | Repeat task 1 on the phone. | Same understanding. No sideways scrolling, no cut-off text, map pins tappable, cards readable. |
 
 ## Questions afterwards
@@ -60,7 +62,7 @@ Fill in only during and after real sessions. Leave blank until then.
 | 4 Historical distinction | | | | |
 | 5 Mussafah on the map | | | | |
 | 6 Alerts | | | | |
-| 7 Refresh (local only) | | | | |
+| 7 Refresh (not available; skip) | | | | |
 | 8 Mobile | | | | |
 
 ## After both sessions

@@ -53,7 +53,7 @@ Mirfa IWPP is at 24.121, 53.447 (a second recorded point: 24.145, 53.526). Shuwe
 
 ## `report`: the file the app reads
 
-`report` runs the pipeline for the monitored sites, writes `data/sites.json` and one card image per site, and decides each site's status. The web app only displays the result.
+`report` runs the pipeline for the monitored sites, writes `data/sites.json` and one card image per site, and decides each site's status. The single page only displays the result.
 
 ```bash
 # current conditions: newest clear pass, assessed only if recent
@@ -165,7 +165,7 @@ Same code, window and thresholds, with only the box changed.
 
 ### What this does and does not show
 
-Mirfa and Shuweihat are the deployment target, with about 1.15 million m³/day of desalination capacity behind them. Mussafah is a calibration site: EAD investigated 14 harmful algal bloom incidents in 2022, 12 of them in this channel, and has recorded 268 incidents across Abu Dhabi since monitoring began in 2002 (EAD Annual Report 2022, Marine Water Quality, p. 64; EAD, *Harmful Algal Blooms in Abu Dhabi Emirate*, 2020).
+Mirfa and Shuweihat are the deployment target, with about 1.15 million m³/day of desalination capacity behind them (Mirfa 1 and Shuweihat S1 and S2 combined; EWEC statistical reports). Mussafah is a calibration site: EAD investigated 14 harmful algal bloom incidents in 2022, 12 of them in this channel, and investigated 268 harmful algal bloom incidents across Abu Dhabi from 2002 to 2018 (EAD Annual Report 2022, Marine Water Quality, p. 64; EAD, *Harmful Algal Blooms in Abu Dhabi Emirate*, 2020).
 
 The pipeline finds nothing convincing at the open intakes and a persistent, low-turbidity signal in a channel where EAD reports frequent blooms. That is consistent with the pipeline responding to something real, but it is not a validation. The high index could also reflect other effects in a narrow, enclosed channel, and no in-situ chlorophyll was used.
 
@@ -174,8 +174,8 @@ The pipeline finds nothing convincing at the open intakes and a persistent, low-
 ### Implemented and exercised
 
 - Sentinel-2 L2A retrieval, SCL and NDWI masking, multi-tile mosaicking on a 20 m UTM grid, NDCI, and a per-pass anomaly against a local seasonal mean and noise floor.
-- The four statuses from `classify`, current and historical labelling, seasonal baselines, the refresh endpoint and the static snapshot publish.
-- The three screens, both data modes, the map's tile-failure fallback, and the no-elevated-pixel path (covered by `tests/test_assess_pass.py`).
+- The four statuses from `classify`, current and historical labels, seasonal baselines, the local API with its refresh endpoint, and the static snapshot publish.
+- The single page (site buttons, pass timeline, True Color and Unusual areas views), the pass date labels ("Current window" and "Historical backtest"), and the no-elevated-pixel path (covered by `tests/test_assess_pass.py`).
 
 ### Implemented but not validated
 
@@ -205,15 +205,15 @@ EAD's reports give two different counts for 2022: 22 red tide incidents in the *
 
 ## Publishing a public copy
 
-The server computes nothing, so a published copy is a snapshot: the same two report JSONs, card images and built screens, served from a static Worker.
+The server computes nothing, so a published copy is a snapshot: one self-contained `index.html` with its data embedded, served by a static Worker. The Worker also answers the `/api` snapshot endpoints from the two report JSONs embedded at build time. The page itself makes no API calls.
 
 ```bash
 python3 build_page.py         # rebuild index.html (or export_site.py for new passes)
 node deploy/build.mjs         # -> deploy/public/index.html and deploy/worker.js
 ```
 
-No npm build is needed: the old React front end is archived in `v1-dashboard/` and is not used by the deployed page.
+No npm build is needed: the old React front end is archived in `v1-dashboard/` and is not used by the deployed page. There is no `web/` folder in this repo, so the old command `cd web && npm run build` cannot run. To view the page locally, serve the repo root with `.venv/bin/python -m http.server 8000` and open `index.html`. The local report API is separate (`.venv/bin/python -m uvicorn server:app --host 0.0.0.0 --port 8000`) and serves no page without `web/dist`.
 
-`deploy/worker.js` answers `/api/health`, `/api/sites` and `/api/sites/{id}` from the reports embedded at build time and serves the images under `/media/<mode>/img/`. Its `/api/health` adds `"snapshot": true`, so the published copy shows a "Snapshot" line instead of the refresh button. `POST /api/refresh` returns 501 there.
+`deploy/worker.js` answers `/api/health`, `/api/sites` and `/api/sites/{id}` from the reports embedded at build time. Its `/api/health` adds `"snapshot": true`, and `POST /api/refresh` returns 501 there. The page makes no API calls, so the published copy shows the embedded data only. The local API (`server.py`) also serves the image folders under `/media/<mode>/` when they exist; the page embeds its own images, so it does not use those folders.
 
 Public copy: https://al-dhafra-coastal-monitor-bdrigf.freebuff.site
