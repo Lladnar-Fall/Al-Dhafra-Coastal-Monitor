@@ -88,17 +88,19 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 #camPresets{display:flex;gap:4px}#camPresets button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#050a0fb8;font-size:12px;white-space:nowrap}
 #camPresets button:hover,#camPresets button:focus-visible{border-color:var(--amber);color:var(--amber)}
 #tools label{color:var(--mute);display:flex;gap:8px;align-items:center}
-#legwrap{display:flex;flex-direction:column;gap:3px;width:220px;min-width:0}
-#legwrap[hidden]{display:none}
-#legCap{font:600 10px/1.2 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-#leg{display:block;width:100%;height:8px;border-radius:4px;background:linear-gradient(90deg,#0c2d48,#14919b,#2ec4b6,#f08a4b,#ff5a36)}
-#legLabels{position:relative;height:13px;font:600 10px/13px "JetBrains Mono",ui-monospace,monospace;color:var(--mute)}
-#legLabels span{position:absolute;top:0;white-space:nowrap}
-#legLabels span:nth-child(2){transform:translateX(-50%)}
+#unusualPass{padding:6px 12px;border-radius:999px;border:1px solid var(--amber);background:#f08a4b1a;color:#ffd9bd;font-weight:600;font-size:13px;white-space:nowrap}
+#unusualPass:hover,#unusualPass:focus-visible{background:#f08a4b33;color:#fff}
+/* season colour legend: sits beside the 3D view */
+.season-legend{display:flex;flex-direction:column;gap:6px;background:rgba(5,10,15,.82);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;flex:0 0 auto;pointer-events:none}
+.season-legend .sl-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:12px;color:var(--mute)}
+.season-legend .sl-hi{color:#ffd9bd;font-weight:600}
+#leg{flex:1 1 70px;min-width:56px;height:8px;border-radius:4px;background:linear-gradient(90deg,#0f6272 0%,#2aa3a8 55%,#ff8a1f 78%,#ff2d1a 100%)}
+.season-legend .sl-note{font-size:11.5px;line-height:1.35;color:#c4d2dc}
 #tl{display:flex;gap:6px;align-items:flex-end;overflow-x:auto;padding-bottom:2px}
-#tl button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:38px;color:var(--mute);font-size:12px;white-space:nowrap}
+#tl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:38px;color:var(--mute);font-size:12px;white-space:nowrap}
 #tl i{display:block;width:12px;height:var(--h);background:var(--teal);border-radius:3px 3px 0 0;opacity:.7}
 #tl .flag i{background:repeating-linear-gradient(45deg,var(--amber) 0 3px,#8a6a25 3px 6px)}
+.tl-fail{position:absolute;top:-5px;right:-3px;width:15px;height:15px;border-radius:50%;background:var(--red);color:#fff;font:700 10px/15px Inter,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg2);z-index:1}
 #tl .on i{opacity:1;outline:2px solid var(--text);outline-offset:2px}#tl .on{color:var(--text)}
 /* compact live readout of the selected pass (values written at build time, then refreshed by panel()) */
 .live-readout{position:absolute;right:28px;bottom:14px;z-index:3;display:flex;flex-direction:column;gap:4px;background:rgba(5,10,15,.82);border:1px solid var(--line);border-radius:12px;padding:12px 16px;pointer-events:none;font-family:"JetBrains Mono",ui-monospace,monospace;max-width:calc(100% - 56px)}
@@ -110,6 +112,11 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 .live-readout .lr-verdict.lo{color:#a9e6dc;border-color:var(--teal);background:#4fb3a524}
 .live-readout .lr-verdict.hi{color:#ffc2b0;border-color:var(--red);background:#e4572e2e}
 .live-readout .lr-verdict.warn{color:#c4d2dc;border-color:var(--mute);background:#8fa3b824}
+.live-readout .lr-meta{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:12px;color:var(--mute)}
+.live-readout .lr-meta b{font-size:12px;font-weight:600;color:var(--text)}
+.live-readout .lr-checks{font-weight:600}
+.live-readout .lr-checks.ok{color:#a9e6dc}
+.live-readout .lr-checks.fail{color:#ffc2b0}
 .hist-badge{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--amber);border-radius:999px;background:#f08a4b1a;color:#ffd9bd;font:600 10px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
 .live-readout .hist-badge{margin-left:0}
 .stat .stat-role{color:var(--amber);font-weight:600}
@@ -168,8 +175,10 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
 .evidence-note{color:var(--mute);font-size:13px;margin-top:10px;max-width:68ch}
 /* desktop split hero: the 3D surface keeps the right side below the head line */
 @media(min-width:901px){
- .hero canvas{left:40%;width:60%}
- .fig-tag{left:calc(40% + 14px)}
+ .hero canvas{left:34%;width:66%}
+ .fig-tag{left:calc(34% + 14px)}
+ .season-legend{position:absolute;left:28px;top:10px;width:calc(34% - 56px);z-index:3}
+ .live-readout{left:28px;right:auto;bottom:12px;max-width:calc(34% - 56px)}
 }
 @media(min-width:901px) and (max-width:1100px){
  #topnav{gap:6px 12px;padding:10px 20px}
@@ -212,24 +221,29 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
  .hero-head h1{font-size:clamp(20px,6vw,26px);line-height:1.06}
  .hero-head p{font-size:12.5px;line-height:1.35}
  .hero-scene{flex:1 1 auto;min-height:0}
- .live-readout{position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:calc(100% - 28px);margin:4px 14px 8px;padding:7px 10px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;pointer-events:auto;flex:0 0 auto}
+ .live-readout{position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:calc(100% - 24px);margin:2px 12px 4px;padding:5px 8px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:1px 6px;pointer-events:auto;flex:0 0 auto}
  .live-readout .lr-label{display:none}
  .live-readout b{font-size:13px}
  .live-readout .lr-row{gap:4px 8px;align-items:center}
  .live-readout .lr-site{font-size:12px}
  .live-readout .lr-verdict{font-size:9px;padding:1px 7px}
  .live-readout .hist-badge{font-size:9px;padding:1px 7px}
+ .live-readout .lr-meta{flex:1 1 100%;font-size:10.5px;gap:1px 6px}
+ .live-readout .lr-meta b{font-size:10.5px}
+ .season-legend{position:static;margin:2px 12px 4px;padding:5px 8px;gap:2px;flex:0 0 auto}
+ .season-legend .sl-row{font-size:10.5px;gap:2px 6px}
+ .season-legend .sl-note{font-size:10px;line-height:1.3}
  .hero-stage{flex:1 1 auto;height:auto;min-height:140px}
  .fig-tag{display:none}
  #previewBadge{right:10px;top:10px;max-width:calc(100% - 20px);text-transform:none;letter-spacing:0}
- .explorer-controls{flex-wrap:wrap;gap:6px 10px;padding:8px 14px 10px;flex:0 0 auto}
- #tools{flex-wrap:wrap;gap:6px 8px}
+ .explorer-controls{flex-wrap:wrap;gap:5px 8px;padding:6px 12px 8px;flex:0 0 auto}
+ #tools{flex-wrap:wrap;gap:5px 6px}
  #views,#camPresets{flex-wrap:wrap;gap:4px}
- #views button,#camPresets button{padding:5px 9px;min-height:32px;font-size:12px}
- #tools label{font-size:12px}
- #legwrap{width:150px}
+ #views button,#camPresets button,#unusualPass{padding:4px 7px;min-height:30px;font-size:11px}
+ #tools label{font-size:11px;gap:4px}
+ #ex{width:92px}
  #tl{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;gap:6px;flex:1 1 100%;padding-bottom:0}
- #tl button{min-width:40px;padding:4px 3px;min-height:40px}
+ #tl button{min-width:36px;padding:2px 2px;min-height:34px;font-size:11px}
 }
 </style>
 <noscript><style>.stage-state{display:none}</style></noscript>
@@ -253,13 +267,19 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
 <section id="explorer" class="hero" aria-label="Live 3D explorer">
  <div class="hero-head">
   <h1>Coastal water, <em>pass by pass.</em></h1>
-  <p>Sentinel-2 screening near Mirfa and Shuweihat: a screening signal, not a confirmed bloom.</p>
+  <p>Sentinel-2 screening near Mirfa and Shuweihat intakes.</p>
  </div>
  <div class="hero-scene">
+  <div id="legwrap" class="season-legend" role="note" aria-label="Season colour legend">
+   <span class="sl-row"><span>Typical</span><span id="leg" aria-hidden="true"></span><span class="sl-hi">Unusually high for the season</span></span>
+   <span class="sl-note">Elevated colour is a screening signal, not a confirmed bloom.</span>
+  </div>
   <div class="live-readout" aria-label="Selected pass">
    <span class="lr-label">Selected pass</span>
    <b id="liveWhen">2026-12-06</b>
    <span class="lr-row"><span class="lr-site" id="liveSite">mirfa-current</span><span class="lr-verdict lo" id="liveVerdict">Normal</span><span id="liveHist" class="hist-badge">Current window</span></span>
+   <span class="lr-meta"><span>Vs normal season</span> <b id="liveSwing">1.9 swings below normal</b></span>
+   <span class="lr-meta"><span>Quality checks</span> <span id="liveChecks" class="lr-checks ok">Passed</span></span>
   </div>
  <div class="hero-stage">
   <canvas id="c" aria-label="3D view of the water surface for the selected satellite pass"></canvas>
@@ -272,7 +292,7 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
  </div>
  </div>
  <div class="explorer-controls">
-  <div id="tools"><div id="views"><button data-v="sat" class="on">True Color</button><button data-v="idx" class="">Algae Signal</button><button data-v="chg" class="">vs. Season</button></div><div id="camPresets" role="group" aria-label="Camera views"><button type="button" data-cam="3d">3D View</button><button type="button" data-cam="top">Top-Down</button><button type="button" data-cam="reset">Reset</button></div><label>Height <input id="ex" type="range" min="0" max="1.8" step=".05" value="0.85" aria-label="Height exaggeration"></label><span id="legwrap"><span id="legCap">Algae signal</span><span id="leg"></span><span id="legLabels"><span>-0.10</span><span>0.00</span><span>+0.30</span></span></span></div>
+  <div id="tools"><div id="views"><button data-v="sat" class="on">True Color</button><button data-v="chg" class="">Unusual areas</button></div><div id="camPresets" role="group" aria-label="Camera views"><button type="button" data-cam="3d">3D View</button><button type="button" data-cam="top">Top-Down</button><button type="button" data-cam="reset">Reset</button></div><label>Height <input id="ex" type="range" min="0" max="1.8" step=".05" value="0.85" aria-label="Height exaggeration"></label><button type="button" id="unusualPass">Show the most unusual pass</button></div>
   <nav id="tl" aria-label="Satellite passes"><button data-i="0" class=" " aria-label="Pass 2026-10-17"><i style="--h:39.85px"></i>10-17</button><button data-i="1" class=" " aria-label="Pass 2026-10-19"><i style="--h:36.6px"></i>10-19</button><button data-i="2" class=" " aria-label="Pass 2026-10-22"><i style="--h:40.37px"></i>10-22</button><button data-i="3" class=" " aria-label="Pass 2026-10-27"><i style="--h:17.1px"></i>10-27</button><button data-i="4" class=" " aria-label="Pass 2026-11-01"><i style="--h:36.21px"></i>11-01</button><button data-i="5" class=" " aria-label="Pass 2026-11-06"><i style="--h:15.28px"></i>11-06</button><button data-i="6" class=" " aria-label="Pass 2026-11-08"><i style="--h:21px"></i>11-08</button><button data-i="7" class=" " aria-label="Pass 2026-11-21"><i style="--h:13.33px"></i>11-21</button><button data-i="8" class=" " aria-label="Pass 2026-11-28"><i style="--h:38.81px"></i>11-28</button><button data-i="9" class=" " aria-label="Pass 2026-12-01"><i style="--h:40.5px"></i>12-01</button><button data-i="10" class="on " aria-label="Pass 2026-12-06"><i style="--h:8px"></i>12-06</button></nav>
  </div>
 </section>
@@ -281,8 +301,8 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
   <p class="marker">Live 3D · Pass details</p>
   <h3>Pass details.</h3>
   <div class="surface-key inset" role="note" aria-label="How to read this 3D view">
-   <p class="sk-cap">Taller = stronger algae signal.</p>
-   <ul class="sk-dots"><li><i style="--dot:#b59872" aria-hidden="true"></i>Tan = Land</li><li><i style="--dot:#14919b" aria-hidden="true"></i>Teal = Clear Water</li><li><i style="--dot:#f08a4b" aria-hidden="true"></i>Amber = Elevated Signal</li></ul>
+   <p class="sk-cap">Colour compares each water pixel with this site’s own season. Taller peaks show unusually high water.</p>
+   <ul class="sk-dots"><li><i style="--dot:#b59872" aria-hidden="true"></i>Tan = Land</li><li><i style="--dot:#2aa3a8" aria-hidden="true"></i>Teal = Typical</li><li><i style="--dot:#ff6a2a" aria-hidden="true"></i>Orange/Red = Unusually High</li></ul>
   </div>
   <div id="explorer-dock" class="explorer-dock"><div id="dockStage"></div><div id="dockControls"></div></div>
   <div class="detail-panel">
@@ -374,26 +394,32 @@ document.documentElement.classList.add('js');
 const bin=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 const i16=b=>new Int16Array(bin(b).buffer);
 const hx=c=>[c>>16&255,c>>8&255,c&255].map(x=>x/255);
-// vivid scientific ramp: deep blue -> turquoise -> emerald -> amber/coral (display colours only; values/thresholds unchanged)
-const PROXY=[[-.1,hx(0x0c2d48)],[0,hx(0x14919b)],[.08,hx(0x2ec4b6)],[.15,hx(0xf08a4b)],[.3,hx(0xff5a36)]];
-const CHG=[[-.15,hx(0x0c2d48)],[0,hx(0x14919b)],[.1,hx(0x2ec4b6)],[.25,hx(0xf08a4b)],[.35,hx(0xff5a36)]];
-// sandy land tint for non-water pixels in the index/change (vertex-colour) modes; satellite mode keeps the real RGB texture masked to water (below)
+// season colour scheme (display only; values/thresholds unchanged): typical water stays calm blue-green, water above the site’s own seasonal median by more than one normal swing turns vivid orange to red
+const CALM_LO=hx(0x0f6272),CALM_HI=hx(0x2aa3a8),WARM_ORANGE=hx(0xff8a1f),WARM_RED=hx(0xff2d1a);
+// sandy land tint for non-water pixels; satellite mode keeps the real RGB texture masked to water (below)
 const LAND=hx(0xb59872);
-function ramp(S,v){if(v<=S[0][0])return S[0][1];for(let i=1;i<S.length;i++)if(v<=S[i][0]){const[p,c]=S[i-1],[q,d]=S[i],t=(v-p)/(q-p);return c.map((x,k)=>x+(d[k]-x)*t)}return S[S.length-1][1]}
+function pixelZ(i,v){ // how many normal seasonal swings a pixel sits from its own seasonal median (display only)
+ if(isNaN(v)||!site)return NaN;
+ const m=site._m?site._m[i]:NO;if(m===NO||!site.noise_floor)return NaN;
+ return (v-m/1e3)/site.noise_floor;
+}
+function seasonRGB(z){ // z < 1: calm blue-green; z >= 1: vivid orange to red
+ if(!isFinite(z))return CALM_HI;
+ if(z<1){const t=clamp((z+2)/3,0,1);return CALM_LO.map((x,k)=>x+(CALM_HI[k]-x)*t)}
+ const t=clamp((z-1)/2,0,1);return WARM_ORANGE.map((x,k)=>x+(WARM_RED[k]-x)*t);
+}
 const NOTE={1:'Within the normal range for this pass.',2:'Elevated and the water is not bright, so this looks like algae. Needs a water sample to confirm.',3:'Elevated, but the water is bright. Likely sediment, shallow bottom or a plume.'};
 const CHK={dark_water:['Water brightness','The water is too dark to read a reliable signal.'],
  broad_field:['Patch size','Too much of the water is elevated at once, which often means haze or a plume.'],
  smooth_field:['Patch edge','The elevated area has no clear edge, so it may be a haze artefact.']};
-const LEG={idx:{grad:'linear-gradient(90deg, #0c2d48 0%, #14919b 25%, #2ec4b6 45%, #f08a4b 62.5%, #ff5a36 100%)',lo:'-0.10',hi:'+0.30',zero:25,cap:'Algae signal'},
- chg:{grad:'linear-gradient(90deg, #0c2d48 0%, #14919b 30%, #2ec4b6 50%, #f08a4b 80%, #ff5a36 100%)',lo:'-0.15',hi:'+0.35',zero:30,cap:'Vs normal season'}};
+const LEG={sat:{grad:'linear-gradient(90deg, #0f6272 0%, #2aa3a8 55%, #ff8a1f 78%, #ff2d1a 100%)'},
+ chg:{grad:'linear-gradient(90deg, #0f6272 0%, #2aa3a8 55%, #ff8a1f 78%, #ff2d1a 100%)'}};
 function setLegend(){
- const lw=$('#legwrap');if(!lw)return;lw.hidden=view==='sat';
- const L=LEG[view]||LEG.idx,leg=$('#leg'),cap=$('#legCap'),lbl=$('#legLabels');
+ const lw=$('#legwrap');if(!lw)return;
+ const L=LEG[view]||LEG.sat,leg=$('#leg');
  if(leg)leg.style.background=L.grad;
- if(cap)cap.textContent=L.cap;
- if(lbl)lbl.innerHTML=`<span style="left:0">${L.lo}</span><span style="left:${L.zero}%">0.00</span><span style="right:0">${L.hi}</span>`;
 }
-const VIEWS=[['sat','True Color'],['idx','Algae Signal'],['chg','vs. Season']];
+const VIEWS=[['sat','True Color'],['chg','Unusual areas']];
  let D,site,pass,view='sat',ex=.85,mesh,geo,target,anim=0,drag=null;
  let wire,pinGroup=null,pinIdx=-1,baseZ=null,userZoom=false,gridFrame=null,previewMode=false,morph=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -437,13 +463,8 @@ function initThree(){
   else if(previewMode){buildGridFrame();previewWave();if(viewEl)viewEl.hidden=true}
  }catch(err){fail3D()}
 }
-function satWaterTint(i,v){ // v = NDCI; display tint only, values unchanged
- if(v==null||isNaN(v))return hx(0x17637a);
- const t=clamp((v+0.08)/0.30,0,1); // -0.08..0.22 maps across the teal range
- const a=hx(0x0d3b52),b=hx(0x17637a);return a.map((x,k)=>x+(b[k]-x)*t)}
 const LAND_SAT=hx(0xb59872); // sandy coast colour used in satellite mode where cls is land/non-water
 const LAND_SAT_DARK=hx(0x8c7355);
-const AMBER_PEAK=hx(0xf08a4b); // warm tip colour for the tallest satellite peaks (display only; values unchanged)
 function kmPerUnit(){ // scene units are 10 across the bbox width; ground km per unit from the real bbox (display scale only)
  if(!site||!site.bbox)return null;const[W,Sb,E,N]=site.bbox,latc=(Sb+N)/2*Math.PI/180;
  const kx=(E-W)*111.32*Math.cos(latc)/10,kz=(N-Sb)*110.57/(10*site.h/site.w);return(kx+kz)/2}
@@ -461,7 +482,7 @@ function makeLabel(text,scaleW){ // small dark pill sprite label (same style as 
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false}));
  sp.scale.set(scaleW,scaleW*112/640,1);sp.renderOrder=20;return sp}
-function buildSatTexture(img){ // canvas at grid resolution: real RGB (if loaded) blended 72% toward teal on water, 70% toward sandy tones on land; mask-only colours until the image arrives; tallest water peaks blended toward warm amber at the tips
+function buildSatTexture(img){ // real RGB (if loaded) blended with the season colours on water: calm blue-green for typical water, vivid orange-red for water above the site’s normal seasonal swing; sandy tones on land
  const w=site.w,h=site.h,c=document.createElement('canvas');c.width=w;c.height=h;
  const ctx=c.getContext('2d');
  if(img)ctx.drawImage(img,0,0,w,h);
@@ -469,14 +490,10 @@ function buildSatTexture(img){ // canvas at grid resolution: real RGB (if loaded
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const i=y*w+x,o=i*4;
   const base=img?[d[o],d[o+1],d[o+2]]:[0,0,0];
-  let tint,warm=0;
-  if(pass._c[i]){const raw=pass._n?pass._n[i]:NO,v=raw===NO?NaN:raw/1e3;tint=satWaterTint(i,v);
-   warm=(pass._c[i]===2&&!isNaN(v))?clamp((v-site.ndci_min)/0.15,0.35,1):0}
-   // warm only for pigment-class (cls 2) pixels above this site's threshold; Normal water stays teal
-  else{const t=(x+y)/(w+h);const a=LAND_SAT_DARK,b=LAND_SAT;tint=a.map((v,k)=>v+(b[k]-v)*t)}
-  const k=pass._c[i]?0.72:0.70;
-  d[o]=base[0]+(tint[0]*255-base[0])*k;d[o+1]=base[1]+(tint[1]*255-base[1])*k;d[o+2]=base[2]+(tint[2]*255-base[2])*k;d[o+3]=255;
-  if(warm>0){const aw=warm*.78;d[o]+=(AMBER_PEAK[0]*255-d[o])*aw;d[o+1]+=(AMBER_PEAK[1]*255-d[o+1])*aw;d[o+2]+=(AMBER_PEAK[2]*255-d[o+2])*aw}}
+  let tint,k;
+  if(pass._c[i]){const raw=pass._n?pass._n[i]:NO,v=raw===NO?NaN:raw/1e3,z=pixelZ(i,v);tint=seasonRGB(z);k=isFinite(z)&&z>=1?.9:.72}
+  else{const t=(x+y)/(w+h);const a=LAND_SAT_DARK,b=LAND_SAT;tint=a.map((v,k2)=>v+(b[k2]-v)*t);k=.70}
+  d[o]=base[0]+(tint[0]*255-base[0])*k;d[o+1]=base[1]+(tint[1]*255-base[1])*k;d[o+2]=base[2]+(tint[2]*255-base[2])*k;d[o+3]=255}
  ctx.putImageData(im,0,0);
  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 function buildGridFrame(){ // thin coordinate grid + border frame under the water patch (display only)
@@ -541,10 +558,10 @@ function fill(){
  const nz=new Float32Array(w*h),nc=new Float32Array(w*h*3);
  for(let i=0;i<w*h;i++){
   let z=.08,rgb=LAND;
-  if(c[i]){const raw=n[i],v=raw===NO?NaN:raw/1e3,md=m[i]===NO?NaN:m[i]/1e3,val=view==='chg'?(isNaN(md)||isNaN(v)?NaN:v-md):v,ok=!isNaN(val);
-   z=ok?.3+clamp(val,-.1,.4)*6:.08;
-   // sat mode: mask tint multiplied with the real RGB texture (deep teal water, sandy land); other modes: ramp colours
-   rgb=view==='sat'?(c[i]?satWaterTint(i,v):LAND_SAT):ramp(view==='chg'?CHG:PROXY,ok?val:0)}
+  if(c[i]){const raw=n[i],v=raw===NO?NaN:raw/1e3,md=m[i]===NO?NaN:m[i]/1e3,an=(isNaN(md)||isNaN(v))?NaN:v-md,ok=!isNaN(an),pz=pixelZ(i,v);
+   z=ok?.5+clamp(an,-.05,.3)*8:.12;
+   // every view uses the same season palette: typical water calm blue-green, unusually high water vivid orange-red; sat mode blends it with the real RGB texture
+   rgb=view==='sat'?(c[i]?seasonRGB(pz):LAND_SAT):seasonRGB(pz)}
   nz[i]=z;nc.set(rgb,i*3)}
  // smooth water surface: 2 passes of a 3x3 weighted kernel (1,2,1 / 2,4,2 / 1,2,1 / 16) over water pixels only; land stays fixed.
  // display heights only: pass._n and site._m are untouched, so hover tooltips still show the exact raw values.
@@ -653,7 +670,7 @@ function assess(p){
 }
 function panel(){
  $('#sites').innerHTML=D.sites.map(s=>`<button data-s="${s.id}" class="${s===site?'on':''}">${s.name}<small>${siteRole(s)}</small><small>${s.start.slice(0,7)} to ${s.end.slice(0,7)}</small></button>`).join('');
- $('#tl').innerHTML=site.passes.map((p,i)=>`<button data-i="${i}" class="${p===pass?'on':''} ${p.reasons.length?'flag':''}" aria-label="Pass ${p.date}"><i style="--h:${+(8+clamp((p.sigma==null?0:p.sigma)+1.5,0,4)*13).toFixed(4)}px"></i>${p.date.slice(5)}</button>`).join('');
+ $('#tl').innerHTML=site.passes.map((p,i)=>`<button data-i="${i}" class="${p===pass?'on':''} ${p.reasons.length?'flag':''}" aria-label="Pass ${p.date}${p.reasons.length?', quality checks failed':''}"${p.reasons.length?' title="Quality checks failed"':''}><i style="--h:${+(8+clamp((p.sigma==null?0:p.sigma)+1.5,0,4)*13).toFixed(4)}px"></i>${p.date.slice(5)}${p.reasons.length?'<span class="tl-fail" aria-hidden="true">!</span>':''}</button>`).join('');
  $('#views').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" class="${k===view?'on':''}">${l}</button>`).join('');
  setLegend();
  const[a,b,k,act]=assess(pass),sw=fmtSwing(pass);
@@ -671,6 +688,9 @@ function panel(){
  if(lw)lw.textContent=pass.date;
  if(lsi)lsi.textContent=site.name;
  if(lv){lv.className='lr-verdict '+k;lv.textContent=a}
+ const _ls=$('#liveSwing'),_lc=$('#liveChecks');
+ if(_ls)_ls.textContent=swingWords(pass);
+ if(_lc){_lc.textContent=checksText(pass);_lc.className='lr-checks '+(pass.reasons&&pass.reasons.length?'fail':'ok')}
  const _hl=histLabel(pass),_lh=$('#liveHist'),_wh=$('#whenHist');
  if(_lh){_lh.textContent=_hl;_lh.hidden=!pass.date}
  if(_wh){_wh.textContent=_hl;_wh.hidden=!pass.date}
@@ -685,6 +705,7 @@ function fmtMean(p){return p.mean==null?'n/a':p.mean.toFixed(3)}
 function fmtSwing(p){if(p.sigma==null)return 'n/a';const v=p.sigma,r=Math.round(Math.abs(v)*10+1e-9)/10;return (v>=0?'+':(r?'-':''))+r.toFixed(1)}
 function swingWords(p){if(p.sigma==null)return 'n/a';const v=p.sigma;return Math.abs(v)<0.05?'level with normal':`${Math.abs(v).toFixed(1)} swings ${v>0?'above':'below'} normal`}
 function fmtHot(p){return p.hot_share==null?'n/a':(p.hot_share*100).toFixed(0)+'%'}
+function checksText(p){return p.reasons&&p.reasons.length?'Failed: '+p.reasons.map(k=>CHK[k]?CHK[k][0]:k).join(', '):'Passed'}
 const BENCH='<div class="card"><strong>Calibration benchmark (external reference)</strong><p>In 2022–24, Mirfa and Shuweihat show no confirmed bloom events. Mussafah (12 of EAD’s 14 algal bloom incidents in 2022) shows a steady algae-like signal (+2.0 to +2.1 swings).</p></div>';
 function story(){
  const g=$('#statGrid'),w=$('#plainWords'),tb=$('#evidenceBody'),ps=$('#problemStats');
@@ -717,6 +738,13 @@ $('#ex').addEventListener('input',e=>{ex=+e.target.value;if(mesh)heights(1)});
 // camera presets: compact buttons in the control bar (3D View / Top-Down / Reset)
 function setCam(kind){if(!sceneOk)return;O.th=kind==='top'?0:-.45;O.ph=kind==='top'?.16:Math.PI/4;userZoom=false;O.r=fitR();place()}
 document.querySelectorAll('#camPresets button').forEach(b=>b.addEventListener('click',()=>setCam(b.dataset.cam)));
+// jump to the pass with the highest anomaly (largest positive swing from its site's normal season)
+const _up=$('#unusualPass');if(_up)_up.addEventListener('click',()=>{
+ if(!D||!D.sites)return;
+ let best=null;D.sites.forEach(s=>(s.passes||[]).forEach((p,i)=>{if(p.sigma!=null&&(!best||p.sigma>best.sigma))best={s:s,i:i,sigma:p.sigma}}));
+ if(!best)return;select(best.s.id,best.i);
+ const h=$('#explorer');if(h&&h.getBoundingClientRect().top<0)h.scrollIntoView({behavior:reduce?'auto':'smooth'});
+});
 // keep --nav-h in sync with the sticky top bar so section scroll targets never clip under a wrapped nav
 function syncNavH(){const n=document.getElementById('topnav');if(n)document.documentElement.style.setProperty('--nav-h',Math.max(40,n.offsetHeight)+'px')}
 syncNavH();addEventListener('resize',syncNavH);addEventListener('load',syncNavH);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncNavH);

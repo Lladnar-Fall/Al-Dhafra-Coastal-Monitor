@@ -40,7 +40,7 @@ CHK = {
     "smooth_field": ("Patch edge",
                      "The elevated area has no clear edge, so it may be a haze artefact."),
 }
-VIEWS = [("sat", "True Color"), ("idx", "Algae Signal"), ("chg", "vs. Season")]
+VIEWS = [("sat", "True Color"), ("chg", "Unusual areas")]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
@@ -136,6 +136,11 @@ def swing_words(p):
 def fmt_hot(p):
     h = p.get("hot_share")
     return "n/a" if h is None else to_fixed(h * 100, 0) + "%"
+
+
+def checks_text(p):
+    r = p.get("reasons") or []
+    return "Failed: " + ", ".join(CHK[k][0] if k in CHK else k for k in r) if r else "Passed"
 
 
 def hist_label(p):
@@ -275,9 +280,13 @@ def _timeline_html(site, sel_pass):
     for i, p in enumerate(site["passes"]):
         sg = 0 if p.get("sigma") is None else p["sigma"]
         h = 8 + min(4, max(0, sg + 1.5)) * 13
+        failed = bool(p.get("reasons"))
         out.append(
-            f"<button data-i=\"{i}\" class=\"{'on' if p is sel_pass else ''} {'flag' if p.get('reasons') else ''}\" "
-            f"aria-label=\"Pass {esc(p['date'], True)}\"><i style=\"--h:{js_num(h)}px\"></i>{esc(p['date'][5:])}</button>"
+            f"<button data-i=\"{i}\" class=\"{'on' if p is sel_pass else ''} {'flag' if failed else ''}\" "
+            f"aria-label=\"Pass {esc(p['date'], True)}{', quality checks failed' if failed else ''}\""
+            f"{' title=\"Quality checks failed\"' if failed else ''}>"
+            f"<i style=\"--h:{js_num(h)}px\"></i>{esc(p['date'][5:])}"
+            f"{'<span class=\"tl-fail\" aria-hidden=\"true\">!</span>' if failed else ''}</button>"
         )
     return "".join(out)
 
@@ -354,6 +363,8 @@ def build_html(template, data, budget=DATA_BUDGET):
         "liveSite": esc(sel_site["name"]),
         "liveVerdict": esc(a[0]),
         "liveHist": esc(hist),
+        "liveSwing": esc(swing_words(sel_pass)),
+        "liveChecks": esc(checks_text(sel_pass)),
         "when": f"{esc(sel_site['name'])}, {fmt_date(sel_pass['date'])}",
         "whenHist": esc(hist),
         "verdict": esc(a[0]),
@@ -381,6 +392,7 @@ def build_html(template, data, budget=DATA_BUDGET):
         '<p id="verdict">': f'<p id="verdict" class="{a[2]}">',
         '<span class="ns-badge" id="navVerdict">': f'<span class="ns-badge {a[2]}" id="navVerdict">',
         '<span class="lr-verdict" id="liveVerdict">': f'<span class="lr-verdict {a[2]}" id="liveVerdict">',
+        '<span id="liveChecks" class="lr-checks">': '<span id="liveChecks" class="lr-checks ' + ('fail' if sel_pass.get("reasons") else 'ok') + '">',
         '<span id="liveHist" class="hist-badge" hidden>': '<span id="liveHist" class="hist-badge">',
         '<span id="whenHist" class="hist-badge" hidden>': '<span id="whenHist" class="hist-badge">',
         '<img id="passImg" alt=': f'<img id="passImg" src="{sel_pass["rgb"]}" alt=',
