@@ -208,9 +208,11 @@ EAD's reports give two different counts for 2022: 22 red tide incidents in the *
 The server computes nothing, so a published copy is a snapshot: the same two report JSONs, card images and built screens, served from a static Worker.
 
 ```bash
-cd web && npm run build && cd ..
-node deploy/build.mjs        # -> deploy/public/ and deploy/worker.js
+python3 build_page.py         # rebuild index.html (or export_site.py for new passes)
+node deploy/build.mjs         # -> deploy/public/index.html and deploy/worker.js
 ```
+
+No npm build is needed: the old React front end is archived in `v1-dashboard/` and is not used by the deployed page.
 
 `deploy/worker.js` answers `/api/health`, `/api/sites` and `/api/sites/{id}` from the reports embedded at build time and serves the images under `/media/<mode>/img/`. Its `/api/health` adds `"snapshot": true`, so the published copy shows a "Snapshot" line instead of the refresh button. `POST /api/refresh` returns 501 there.
 

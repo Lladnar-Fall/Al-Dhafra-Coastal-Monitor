@@ -63,14 +63,17 @@ What we changed because of it:
 
 ## Try it yourself
 
+The app is the page `index.html` in the repo root. It already has the data inside it, and this repo has no web build folder.
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-cd web && npm install && npm run build && cd ..
-.venv/bin/python -m uvicorn server:app --host 0.0.0.0 --port 8000
+.venv/bin/python -m http.server 8000
 ```
 
 Then open http://localhost:8000. On Windows, use `.venv\Scripts\pip` and `.venv\Scripts\python`.
+
+To check the report API instead, run `.venv/bin/python -m uvicorn server:app --host 0.0.0.0 --port 8000` and open http://localhost:8000/api/health. The API answers on `/api/health`, `/api/sites` and `/api/sites/{id}`. It does not serve a page, because there is no web build folder.
 
 ## More detail
 
