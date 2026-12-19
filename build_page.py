@@ -34,11 +34,11 @@ DATA_BUDGET = 4_600_000  # characters of embedded JSON (page total stays under ~
 
 CHK = {
     "dark_water": ("Water brightness",
-                   "The water is so dark that the index divides two tiny numbers, so noise dominates."),
+                   "The water is too dark to read a reliable signal."),
     "broad_field": ("Patch size",
-                    "A large share of the water is elevated at once, which often means haze or a plume rather than a patch."),
+                    "Too much of the water is elevated at once, which often means haze or a plume."),
     "smooth_field": ("Patch edge",
-                     "The elevated area has no clear edge, so it cannot be told apart from a haze artefact."),
+                     "The elevated area has no clear edge, so it may be a haze artefact."),
 }
 VIEWS = [("sat", "True Color"), ("idx", "Algae Signal"), ("chg", "vs. Season")]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
@@ -87,9 +87,9 @@ def site_key(s):
 def site_role(s):
     k = site_key(s)
     if k == "mussafah":
-        return "Calibration Site · Known Bloom Channel"
+        return "Calibration site"
     if k:
-        return "Al Dhafra · Desalination Intake"
+        return "Al Dhafra intake"
     return ""
 
 
@@ -97,46 +97,45 @@ def assess(p):
     s = p.get("sigma")
     r = p.get("reasons") or []
     if p.get("mean") is None or (p.get("water_px") or 0) < 1500:
-        return ("Insufficient Data", "Too little clear water in this pass to say anything.", "warn",
-                "Do nothing: wait for the next clear pass.")
+        return ("Insufficient Data", "Too little clear water in this pass to read.", "warn",
+                "Wait for the next clear pass.")
     if r:
         return ("Insufficient Data",
                 "Quality checks failed (" + ", ".join(CHK[k][0].lower() for k in r) +
-                "). Do not call a bloom from this scene alone.", "warn",
-                "Do not act on this scene alone. Look at the next clear pass and any in-situ record.")
+                "). Do not judge from this scene alone.", "warn",
+                "Look at the next clear pass and any on-site record. Do not act on this scene alone.")
     if s is not None and s >= 2:
-        return ("High Concern", "Well above this site’s season, and the quality checks passed.", "hi",
-                "Consider a water sample near the intake, and ask EAD’s marine water quality team whether an incident is open.")
+        return ("High Concern", "Well above this site’s normal season. Quality checks passed.", "hi",
+                "Take a water sample near the intake and ask EAD’s marine water quality team if an incident is open.")
     if s is not None and s >= 1:
-        return ("Needs Review", "Above the season’s typical level, but within what noise can produce.", "mid",
-                "Compare with the next clear pass and the intake’s own turbidity readings.")
-    return ("Normal", "In line with this site’s season.", "lo", "No action needed.")
+        return ("Needs Review", "Above the season’s usual level, but within normal pass-to-pass change.", "mid",
+                "Compare with the next clear pass and the intake’s own water readings.")
+    return ("Normal", "In line with this site’s normal season.", "lo", "No action needed.")
 
 
 def fmt_mean(p):
     return "n/a" if p.get("mean") is None else to_fixed(p["mean"], 3)
 
 
-def fmt_sigma(p):
+def fmt_swing(p):
     s = p.get("sigma")
     if s is None:
         return "n/a"
-    return ("+" if s >= 0 else "") + to_fixed(s, 1) + "σ"
+    return ("+" if s >= 0 else "") + to_fixed(s, 1)
+
+
+def swing_words(p):
+    s = p.get("sigma")
+    if s is None:
+        return "n/a"
+    if abs(s) < 0.05:
+        return "level with normal"
+    return f"{to_fixed(abs(s), 1)} swings {'above' if s > 0 else 'below'} normal"
 
 
 def fmt_hot(p):
     h = p.get("hot_share")
     return "n/a" if h is None else to_fixed(h * 100, 0) + "%"
-
-
-def fmt_cloud(p):
-    c = p.get("cloud")
-    return "n/a" if c is None else js_num(c) + "%"
-
-
-def check_labels(p):
-    r = p.get("reasons") or []
-    return ", ".join(CHK[k][0] if k in CHK else k for k in r) if r else "All passed"
 
 
 def hist_label(p):
@@ -227,18 +226,16 @@ def slim_data(data, budget=DATA_BUDGET):
 # ---------------------------------------------------------------- build-time HTML fragments
 
 def _stats_html(site, p, cls_bytes):
-    a = assess(p)
-    sg = "n/a" if p.get("sigma") is None else ("+" if p["sigma"] >= 0 else "") + to_fixed(p["sigma"], 1) + "σ"
+    sg = fmt_swing(p)
     st = signal_type(p, cls_bytes)
     cloud = "n/a" if p.get("cloud") is None else js_num(p["cloud"]) + "%"
-    mean = "n/a" if p.get("mean") is None else to_fixed(p["mean"], 3)
     return (
-        f"<dt>Average proxy</dt><dd>{mean}</dd>"
-        f"<dt>Against this site’s season</dt><dd>{sg}</dd>"
-        f"<dt>Water above {esc(site['ndci_min'])}</dt><dd>{fmt_hot(p)}</dd>"
+        f"<dt>Average signal</dt><dd>{fmt_mean(p)}</dd>"
+        f"<dt>Vs normal season</dt><dd>{'n/a' if sg == 'n/a' else sg + ' swings'}</dd>"
+        f"<dt>Elevated water</dt><dd>{fmt_hot(p)}</dd>"
         f"<dt>Signal type</dt><dd class=\"signal-type\">{st}</dd>"
-        f"<dt>Scene cloud cover</dt><dd>{cloud}</dd>"
-        f"<dt>Normal swing between passes</dt><dd>{to_fixed(site['noise_floor'], 3)}</dd>"
+        f"<dt>Cloud cover</dt><dd>{cloud}</dd>"
+        f"<dt>Normal swing</dt><dd>{to_fixed(site['noise_floor'], 3)}</dd>"
     )
 
 
@@ -256,11 +253,11 @@ def _checks_html(p):
 
 def _alert_text(site, p, label, why, act):
     return (
-        "To: plant operations duty engineer (example)\n"
-        f"Subject: {label}, {site['name']}, satellite pass {p['date']}\n\n"
-        f"{fmt_hot(p)} of clear water is above the chlorophyll-proxy threshold. {why}\n\n"
-        f"Suggested action: {act}\n\n"
-        "This is a satellite screening signal, not a confirmed bloom."
+        "To: duty engineer (example)\n"
+        f"Subject: {label}, {site['name']}, {p['date']}\n\n"
+        f"{fmt_hot(p)} of clear water is above the threshold. {why}\n\n"
+        f"Action: {act}\n\n"
+        "Mock briefing. Nothing is sent."
     )
 
 
@@ -296,35 +293,30 @@ def _stat_cards_html(data):
     for s in data["sites"]:
         lp = s["passes"][-1]
         a = assess(lp)
-        swing = "n/a" if s.get("noise_floor") is None else to_fixed(s["noise_floor"], 3)
         out.append(
-            f"<div class=\"stat\"><b>{fmt_hot(lp)} <small style=\"font-size:14px;color:var(--mute);font-family:Inter,sans-serif\">"
-            f"elevated water</small></b><span><span class=\"stat-role\">{esc(site_role(s))}</span> · {esc(s['name'])}"
-            f" · latest pass {esc(lp['date'])} · verdict {a[0]} · mean {fmt_mean(lp)} ({fmt_sigma(lp)})"
-            f" · normal swing {swing}</span></div>"
+            f"<div class=\"stat\"><p class=\"stat-num\"><b>{fmt_hot(lp)}</b><span>elevated water</span></p>"
+            f"<p class=\"stat-name\">{esc(s['name'])}</p>"
+            f"<p class=\"stat-meta\">Pass {esc(lp['date'])}</p>"
+            f"<p class=\"stat-meta\">{a[0]} · {swing_words(lp)}</p></div>"
         )
     return "".join(out)
 
 
 def _plain_words_html(data):
-    summary = (
-        "<p class=\"note\">A flagged pass is a screening signal, not a confirmed bloom.</p>"
-        "<div class=\"callout\"><p><strong>Calibration benchmark (external reference):</strong> in the 2022 and 2024 seasons, "
-        "the open intakes at Mirfa and Shuweihat show no confirmed bloom events. The same screening code finds a steady, "
-        "low-turbidity pigment signal (+2.0σ to +2.1σ) in Mussafah South Channel, where EAD recorded 12 of its 14 algal "
-        "bloom incidents in 2022.</p></div>"
-    )
-    out = [summary]
+    out = [
+        '<div class="card"><strong>Calibration benchmark (external reference)</strong><p>In 2022–24, '
+        'Mirfa and Shuweihat show no confirmed bloom events. Mussafah (12 of EAD’s 14 algal bloom incidents in 2022) '
+        'shows a steady algae-like signal (+2.0 to +2.1 swings).</p></div>'
+    ]
     for s in data["sites"]:
         cands = [p for p in s["passes"] if p.get("sigma") is not None]
         cand = sorted(cands, key=lambda p: p["sigma"], reverse=True)[0] if cands else (s["passes"][-1] if s["passes"] else None)
         if not cand:
-            out.append(f"<div class=\"callout\"><p><strong>{esc(s['name'])}:</strong> no readable pass.</p></div>")
+            out.append(f'<div class="card"><strong>{esc(s["name"])}</strong><p>No readable pass.</p></div>')
             continue
-        a = assess(cand)
         out.append(
-            f"<div class=\"callout\"><p><strong>{esc(s['name'])}:</strong> strongest pass {esc(cand['date'])} reads "
-            f"{a[0].lower()} ({fmt_sigma(cand)}). {esc(a[1])}</p></div>"
+            f'<div class="card"><strong>{esc(s["name"])}</strong><p>Strongest pass {esc(cand["date"])}: '
+            f'{assess(cand)[0]}, {swing_words(cand)}.</p></div>'
         )
     return "".join(out)
 
@@ -335,19 +327,16 @@ def _evidence_html(data, sel_site, sel_pass):
         for pi, p in enumerate(s["passes"]):
             a = assess(p)
             sel = " sel" if (s is sel_site and p is sel_pass) else ""
-            checks = ("Insufficient Data: " + check_labels(p)) if p.get("reasons") else "Passed"
             rows.append(
                 f"<tr data-s=\"{esc(s['id'], True)}\" data-i=\"{pi}\" class=\"{sel}\"><td>{esc(p['date'])}</td>"
-                f"<td>{esc(s['name'])}</td><td>{fmt_mean(p)}</td><td>{fmt_sigma(p)}</td><td>{fmt_hot(p)}</td>"
-                f"<td>{fmt_cloud(p)}</td><td class=\"verdict-{a[2]}\">{a[0]}</td><td>{esc(checks)}</td></tr>"
+                f"<td>{esc(s['name'])}</td><td>{fmt_mean(p)}</td><td>{fmt_swing(p)}</td><td>{fmt_hot(p)}</td>"
+                f"<td class=\"verdict-{a[2]}\">{a[0]}</td></tr>"
             )
     return "".join(rows)
 
 
 def _problem_stats(data):
-    return " · ".join(
-        f"{s['name']} · {len(s['passes'])} passes · {s['start']} to {s['end']}" for s in data["sites"]
-    )
+    return " · ".join(f"{s['name']} · {len(s['passes'])} passes" for s in data["sites"])
 
 
 def build_html(template, data, budget=DATA_BUDGET):
