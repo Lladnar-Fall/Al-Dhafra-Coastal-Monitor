@@ -168,9 +168,11 @@ def main():
 
     Path(a.data).write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     tpl = (HERE / "site_template.html").read_text(encoding="utf-8")
-    Path(a.out).write_text(
-        tpl.replace("null /*__BLOOM_DATA__*/", json.dumps(data, separators=(",", ":"))),
-        encoding="utf-8")
+    # build_page.py keeps the embedded grids inside the page size budget and
+    # writes the first-view numbers, cards and table into the HTML at build time.
+    from build_page import build_html
+    out_html, _info = build_html(tpl, data)
+    Path(a.out).write_text(out_html, encoding="utf-8")
     print(f"wrote {a.data} and {a.out} ({len(data['sites'])} site-seasons)", file=sys.stderr)
 
 

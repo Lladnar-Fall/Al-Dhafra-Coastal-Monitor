@@ -9,26 +9,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050a0f;--bg2:#0b141e;--card:#0b141e;--ink:#050a0f;--line:rgba(255,255,255,0.09);--text:#eef3f8;--mute:#8fa3b8;--amber:#f08a4b;--coral:#f08a4b;--red:#e4572e;--teal:#4fb3a5;--side:380px;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}html,body{margin:0;overflow-x:hidden}
+:root{--bg:#050a0f;--bg2:#0b141e;--card:#0b141e;--ink:#050a0f;--line:rgba(255,255,255,0.09);--text:#eef3f8;--mute:#8fa3b8;--amber:#f08a4b;--coral:#f08a4b;--red:#e4572e;--teal:#4fb3a5;--side:380px;--nav-h:60px;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{margin:0;overflow-x:hidden;overflow-x:clip}
 body{background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .eyebrow,.marker{font:600 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
-/* sticky nav */
-#topnav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px 28px;background:rgba(5,10,15,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);max-width:100%}
-#topnav .nav-status{display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+/* sticky nav: brand | links | status on wide screens; the links move into a Menu panel on phones */
+#topnav{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 18px;padding:10px 28px;background:rgba(5,10,15,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);width:100%;max-width:100%}
+#topnav .nav-status{display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;justify-self:end}
 #topnav .nav-status .ns-date{color:var(--mute)}
 #topnav .nav-status .ns-badge{color:var(--bg);background:var(--amber);border-radius:999px;padding:3px 10px}
 #topnav .nav-status .ns-badge.lo{background:var(--teal)}
 #topnav .nav-status .ns-badge.hi{background:var(--red);color:#fff}
 #topnav .nav-status .ns-badge.warn{background:var(--mute)}
-#topnav .brand{font:600 18px/1 "Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:.01em;text-decoration:none;color:var(--text);white-space:nowrap;flex:0 0 auto}
+#topnav .brand{font:600 clamp(16px,1.35vw,18px)/1 "Playfair Display",Georgia,"Times New Roman",serif;letter-spacing:.01em;text-decoration:none;color:var(--text);white-space:nowrap;min-width:0;justify-self:start}
 #topnav .brand span{color:var(--amber)}
-#topnav nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto;min-width:0;flex:1 1 auto;justify-content:flex-end;padding-right:2px}
+#topnav nav{display:flex;flex-wrap:wrap;gap:2px 4px;min-width:0;justify-self:end;justify-content:flex-end}
 #topnav nav a{color:var(--mute);text-decoration:none;font-size:13px;white-space:nowrap;padding:6px 10px;border-radius:999px;flex:0 0 auto}
 #topnav nav a:hover,#topnav nav a:focus-visible{color:var(--text);background:#ffffff14}
 #topnav nav a b{color:var(--amber);font-weight:600;margin-right:5px}
+#topnav .nav-toggle{display:none;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#050a0fb8;font:600 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text);white-space:nowrap}
+#topnav .nav-toggle::after{content:"";width:12px;height:2px;background:currentColor;box-shadow:0 -4px 0 currentColor,0 4px 0 currentColor}
+#topnav.menu-open .nav-toggle{border-color:var(--amber);color:var(--amber)}
 /* hero: full-screen 3D */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
 .hero-scene{position:relative;flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-height:0}
@@ -100,7 +103,7 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 #tl i{display:block;width:12px;height:var(--h);background:var(--teal);border-radius:3px 3px 0 0;opacity:.7}
 #tl .flag i{background:repeating-linear-gradient(45deg,var(--amber) 0 3px,#8a6a25 3px 6px)}
 #tl .on i{opacity:1;outline:2px solid var(--text);outline-offset:2px}#tl .on{color:var(--text)}
-/* compact live readout of the selected pass (values filled by panel(), — when no data) */
+/* compact live readout of the selected pass (values written at build time, then refreshed by panel()) */
 .live-readout{position:absolute;right:28px;bottom:26px;z-index:3;display:flex;flex-direction:column;gap:4px;background:rgba(5,10,15,.82);border:1px solid var(--line);border-radius:12px;padding:12px 16px;pointer-events:none;font-family:"JetBrains Mono",ui-monospace,monospace;max-width:calc(100% - 56px)}
 .live-readout .lr-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .live-readout .lr-row{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
@@ -120,8 +123,17 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 #empty h1{font:600 40px/1.05 "Playfair Display",Georgia,serif;margin:0}
 #empty p{max-width:46ch;margin:0 auto;color:var(--mute)}
 #empty[hidden]{display:none}
+/* loading, build-time numbers and clear failure messages */
+.stage-state{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;max-width:min(340px,calc(100% - 32px));text-align:center;background:rgba(5,10,15,.86);border:1px solid var(--line);border-radius:14px;padding:10px 16px;font:600 12px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--mute);pointer-events:none}
+.stage-state.err{border-color:var(--red);color:#ffd9d0;letter-spacing:0;font-weight:500}
+.stage-state[hidden]{display:none}
+.load-state{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 24px);background:rgba(5,10,15,.92);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12px;line-height:1.4;color:var(--text);text-align:center;pointer-events:none}
+.load-state.err{border-color:var(--red);color:#ffd9d0}
+.load-state[hidden]{display:none}
+.stage-note{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;margin:0;max-width:min(320px,calc(100% - 32px));text-align:center;color:var(--mute);font-size:13px}
+#passImg:not([src]){display:none}
 /* Step 2 scroll sections */
-.story-section{background:var(--bg2);border-top:1px solid var(--line);padding:72px 28px 84px;scroll-margin-top:var(--nav-h,104px)}
+.story-section{background:var(--bg2);border-top:1px solid var(--line);padding:72px 28px 84px;scroll-margin-top:calc(var(--nav-h,60px) + 6px)}
 .story-section.alt{background:var(--bg)}
 .story-inner{max-width:980px;margin:0 auto}
 .story-section h3{font:600 clamp(26px,3.4vw,40px)/1.15 "Playfair Display",Georgia,"Times New Roman",serif;margin:0 0 14px;letter-spacing:-.01em}
@@ -136,7 +148,7 @@ ul{list-style:none;padding:0;margin:0}li{display:flex;gap:10px;padding:3px 0}li 
 .stat span{color:var(--mute);font-size:13px;display:block}
 .plain-list{list-style:none;padding:0;margin:0;max-width:68ch}
 .plain-list li{display:flex;gap:10px;padding:6px 0;color:#c4d2dc}
-.plain-list li::before{content:"—";color:var(--amber)}
+.plain-list li::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-top:8px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
 .step{border:1px solid var(--line);border-radius:12px;padding:18px;background:#050a0f80}
 .step .n{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:600;display:block;margin-bottom:8px}
@@ -155,42 +167,66 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
  .hero-copy-wrap{max-width:min(520px,34%)}
  .fig-tag{left:calc(40% + 22px)}
 }
-@media(min-width:901px) and (max-width:1050px){
- #topnav{gap:8px 12px;padding:12px 18px}
- #topnav nav{gap:2px;flex-wrap:nowrap}
- #topnav nav a{padding:6px 7px;font-size:12.5px}
- #topnav .nav-status{flex:0 0 auto}
+@media(min-width:901px) and (max-width:1100px){
+ #topnav{gap:6px 12px;padding:10px 20px}
+ #topnav nav{gap:2px}
+ #topnav nav a{padding:5px 7px;font-size:12.5px}
 }
 @media(max-width:900px){
  .hero-copy-wrap{left:16px;bottom:16px;max-width:calc(100% - 32px)}
  .hero-copy h1{font-size:34px}.hero-copy p{font-size:15px}
- #topnav{padding:10px 16px;gap:8px 12px}
- #topnav nav{order:3;flex-basis:100%;margin-left:0;justify-content:flex-start}
+ #topnav{padding:10px 16px;gap:6px 12px}
  #topnav nav a{padding:5px 8px;font-size:12px}
  .story-section{padding:52px 16px 64px}
  .explorer-controls{padding:10px 16px 12px}
  .fig-tag{left:16px;top:12px}
 }
+@media(max-width:760px){
+ #topnav{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:8px 14px}
+ #topnav .brand{grid-column:1;grid-row:1;font-size:clamp(15px,4.4vw,18px);overflow:hidden;text-overflow:ellipsis}
+ html.js #topnav .nav-toggle{display:inline-flex;grid-column:2;grid-row:1;justify-self:end}
+ #topnav .nav-status{grid-column:1 / -1;grid-row:2;justify-self:start;font-size:10px}
+ #topnav .nav-status .ns-date{display:none}
+ #topnav nav{grid-column:1 / -1;grid-row:3;justify-self:stretch;justify-content:flex-start;padding-top:6px;border-top:1px solid var(--line)}
+ html.js #topnav nav{display:none}
+ html.js #topnav.menu-open nav{display:flex}
+ #topnav nav a{padding:7px 10px;font-size:13px}
+}
 @media(max-width:700px){
- .hero-stage{flex:0 0 340px;height:340px;min-height:340px}
- .hero-copy-wrap,.live-readout{position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:100%;margin:0 0 10px;pointer-events:auto}
- .hero-copy-wrap{padding:14px 16px 0}
- .live-readout{margin:0 16px 12px}
- #previewBadge{right:16px;top:38px;max-width:calc(100% - 32px);text-transform:none;letter-spacing:0}
- #topnav .nav-status{display:none}
- .explorer-controls{flex-wrap:wrap;gap:8px 12px;padding:10px 16px 12px}
- #tools{flex-wrap:wrap;gap:8px 12px}
+ .hero{height:calc(100svh - var(--nav-h,64px));min-height:540px}
+ .hero-scene{flex:1 1 auto;min-height:0}
+ .hero-copy-wrap{position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:100%;margin:0;padding:10px 14px 0;pointer-events:auto;flex:0 0 auto}
+ .hero-copy{padding:0;background:none}
+ .hero-copy .eyebrow{display:none}
+ .hero-copy h1{font-size:clamp(24px,7.2vw,30px);line-height:1.06;margin:0 0 6px}
+ .hero-copy p{font-size:13px;line-height:1.4;margin:0 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .descend{margin-top:2px;padding:5px 12px;font-size:12px}
+ .live-readout{position:static;left:auto;right:auto;top:auto;bottom:auto;max-width:calc(100% - 28px);margin:6px 14px 8px;padding:7px 10px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;pointer-events:auto;flex:0 0 auto}
+ .live-readout .lr-label{display:none}
+ .live-readout b{font-size:13px}
+ .live-readout .lr-row{gap:4px 8px;align-items:center}
+ .live-readout .lr-site{font-size:12px}
+ .live-readout .lr-verdict{font-size:9px;padding:1px 7px}
+ .live-readout .hist-badge{font-size:9px;padding:1px 7px}
+ .hero-stage{flex:1 1 auto;height:auto;min-height:150px}
+ .fig-tag{display:none}
+ #previewBadge{right:10px;top:10px;max-width:calc(100% - 20px);text-transform:none;letter-spacing:0}
+ .explorer-controls{flex-wrap:wrap;gap:6px 10px;padding:8px 14px 10px;flex:0 0 auto}
+ #tools{flex-wrap:wrap;gap:6px 8px}
  #views,#camPresets{flex-wrap:wrap;gap:4px}
- #views button,#camPresets button{padding:8px 12px;min-height:36px}
- #tl{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;gap:6px;flex:1 1 100%}
- #tl button{min-width:44px;padding:6px 4px;min-height:44px}
+ #views button,#camPresets button{padding:5px 9px;min-height:32px;font-size:12px}
+ #tools label{font-size:12px}
+ #legwrap{width:150px}
+ #tl{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;gap:6px;flex:1 1 100%;padding-bottom:0}
+ #tl button{min-width:40px;padding:4px 3px;min-height:40px}
 }
 </style>
+<noscript><style>.stage-state{display:none}</style></noscript>
 </head>
 <body>
 <nav id="topnav" aria-label="Page sections">
  <a class="brand" href="#explorer">Al Dhafra <span>Coastal Monitor</span></a>
- <nav>
+ <nav id="navLinks" aria-label="Sections">
   <a href="#problem">Problem</a>
   <a href="#found">Findings</a>
   <a href="#how">System</a>
@@ -198,7 +234,8 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
   <a href="#evidence">Passes</a>
   <a href="#limits">Limits</a>
  </nav>
- <span class="nav-status" aria-label="Selected pass status"><span class="ns-date" id="navDate">—</span><span class="ns-badge" id="navVerdict">—</span></span>
+ <span class="nav-status" aria-label="Selected pass status"><span class="ns-date" id="navDate"><!--SSR:navDate--></span><span class="ns-badge" id="navVerdict"><!--SSR:navVerdict--></span></span>
+ <button type="button" id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
 </nav>
 <main>
 <!-- Live 3D explorer: full-viewport 3D hero, controls docked below it -->
@@ -214,38 +251,41 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
   </div>
   <div class="live-readout" aria-label="Selected pass">
    <span class="lr-label">Selected pass</span>
-   <b id="liveWhen">—</b>
-   <span class="lr-row"><span class="lr-site" id="liveSite">—</span><span class="lr-verdict" id="liveVerdict">—</span><span id="liveHist" class="hist-badge" hidden>—</span></span>
+   <b id="liveWhen"><!--SSR:liveWhen--></b>
+   <span class="lr-row"><span class="lr-site" id="liveSite"><!--SSR:liveSite--></span><span class="lr-verdict" id="liveVerdict"><!--SSR:liveVerdict--></span><span id="liveHist" class="hist-badge" hidden><!--SSR:liveHist--></span></span>
   </div>
  <div class="hero-stage">
   <canvas id="c" aria-label="3D view of the water surface for the selected satellite pass"></canvas>
-  <p class="fig-tag">Fig. 00 — Satellite water surface · Drag to steer</p>
-  <div id="previewBadge" hidden>Preview Mode — Run <code>export_site.py</code> to load Sentinel-2 pass · <label>open bloom_data.json<input id="filePreview" type="file" accept=".json" hidden></label></div>
+  <div id="viewState" class="stage-state" role="status" aria-live="polite">Loading 3D view...</div>
+  <div id="loadState" class="load-state" role="status" aria-live="polite" hidden></div>
+  <p class="fig-tag">Fig. 00 · Satellite water surface · Drag to steer · Pinch to zoom</p>
+  <div id="previewBadge" hidden>Preview Mode: run <code>export_site.py</code> to load a Sentinel-2 pass, or open <label>bloom_data.json<input id="filePreview" type="file" accept=".json" hidden></label></div>
   <div class="hero-shade" aria-hidden="true"></div>
+  <noscript><p class="stage-note">The 3D view needs JavaScript. The numbers, cards and the pass table on this page are already shown below.</p></noscript>
  </div>
  </div>
  <div class="explorer-controls">
-  <div id="tools"><div id="views"></div><div id="camPresets" role="group" aria-label="Camera views"><button type="button" data-cam="3d">3D View</button><button type="button" data-cam="top">Top-Down</button><button type="button" data-cam="reset">Reset</button></div><label>Height <input id="ex" type="range" min="0" max="1.8" step=".05" value="0.85" aria-label="Height exaggeration"></label><span id="legwrap"><span id="legCap">NDCI</span><span id="leg"></span><span id="legLabels"><span>-0.10</span><span>0.00</span><span>+0.30</span></span></span></div>
-  <nav id="tl" aria-label="Satellite passes"></nav>
+  <div id="tools"><div id="views"><!--SSR:views--></div><div id="camPresets" role="group" aria-label="Camera views"><button type="button" data-cam="3d">3D View</button><button type="button" data-cam="top">Top-Down</button><button type="button" data-cam="reset">Reset</button></div><label>Height <input id="ex" type="range" min="0" max="1.8" step=".05" value="0.85" aria-label="Height exaggeration"></label><span id="legwrap"><span id="legCap">NDCI</span><span id="leg"></span><span id="legLabels"><span>-0.10</span><span>0.00</span><span>+0.30</span></span></span></div>
+  <nav id="tl" aria-label="Satellite passes"><!--SSR:tl--></nav>
  </div>
 </section>
 <section id="explorer-details" class="story-section alt" aria-label="Pass details and quality checks">
  <div class="story-inner">
-  <p class="marker">Live 3D explorer — pass details</p>
+  <p class="marker">Live 3D explorer: pass details</p>
   <h3>One pass, read in full.</h3>
   <p>Drag the surface here to turn it. Hover for pixel detail. Use the control bar under the surface to change the view, raise the relief, and scrub the timeline.</p>
   <div class="surface-key inset" role="note" aria-label="How to read this 3D surface">
-   <p class="sk-cap"><strong>How to Read This 3D Surface:</strong> Height = chlorophyll / anomaly strength (NDCI) from Sentinel-2 satellite pixels — taller peaks mean stronger bloom-like signals near the intake.</p>
+   <p class="sk-cap"><strong>How to Read This 3D Surface:</strong> Height = chlorophyll / anomaly strength (NDCI) from Sentinel-2 satellite pixels. Taller peaks mean stronger bloom-like signals near the intake.</p>
    <ul class="sk-dots"><li><i style="--dot:#b59872" aria-hidden="true"></i>Tan = Land/Shoreline</li><li><i style="--dot:#14919b" aria-hidden="true"></i>Low Teal = Clear Water</li><li><i style="--dot:#f08a4b" aria-hidden="true"></i>Tall Amber/Coral Peaks = Elevated Signal</li></ul>
   </div>
   <div id="explorer-dock" class="explorer-dock"><div id="dockStage"></div><div id="dockControls"></div></div>
   <div class="detail-panel">
-   <section><h2>Site and season</h2><div id="sites"></div></section>
-   <section><h2><span id="when">—</span> <span id="whenHist" class="hist-badge" hidden>—</span></h2><p id="verdict">—</p><p id="why" class="note">—</p></section>
-   <section><dl id="stats"></dl></section>
+   <section><h2>Site and season</h2><div id="sites"><!--SSR:sites--></div></section>
+   <section><h2><span id="when"><!--SSR:when--></span> <span id="whenHist" class="hist-badge" hidden><!--SSR:whenHist--></span></h2><p id="verdict"><!--SSR:verdict--></p><p id="why" class="note"><!--SSR:why--></p></section>
+   <section><dl id="stats"><!--SSR:stats--></dl></section>
    <section><h2>Satellite pass image (True Color)</h2><img id="passImg" alt="True-color Sentinel-2 satellite view of the selected pass" style="width:100%;border-radius:8px;border:1px solid var(--line);display:block"><p id="passImgNote" class="note">True-color Sentinel-2 view used to visually spot clouds, shallow sand, or sediment plumes.</p></section>
-   <section><h2>Signal-quality checks</h2><ul id="checks"></ul></section>
-   <section><h2>What the operator would receive (mock, nothing is sent)</h2><div id="alert">—</div><button type="button" id="copyBriefing">Copy briefing</button><span id="copyBriefingStatus" class="note" role="status"></span></section>
+   <section><h2>Signal-quality checks</h2><ul id="checks"><!--SSR:checks--></ul></section>
+   <section><h2>What the operator would receive (mock, nothing is sent)</h2><div id="alert"><!--SSR:alert--></div><button type="button" id="copyBriefing">Copy briefing</button><span id="copyBriefingStatus" class="note" role="status"></span></section>
    <section class="note">The chlorophyll proxy (NDCI) is a spectral index, not a chlorophyll measurement, and Sentinel-2 passes about every 6–7 days.</section>
   </div>
  </div>
@@ -259,17 +299,17 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
   <p>Al Dhafra Coastal Monitor screens coastal water near the Mirfa and Shuweihat intakes, one clear Sentinel-2 pass at a time. It uses a chlorophyll proxy, called NDCI. The proxy is a spectral index, not a chlorophyll measurement.</p>
   <p>Each pass is compared with the same site’s season. The page then asks three quality questions. Is the water too dark to read? Is the elevated patch too broad? Does the patch have no clear edge? A fail on any question means Insufficient Data.</p>
   <div class="callout"><p><strong>What the evidence says, in plain words:</strong> a flagged pass is a screening signal, not a confirmed bloom. It is a reason to look closer.</p></div>
-  <p id="problemStats" class="note">—</p>
+  <p id="problemStats" class="note"><!--SSR:problemStats--></p>
  </div>
 </section>
 <section id="found" class="story-section alt">
  <div class="story-inner">
   <p class="marker">02 / What we found</p>
   <h3>What the passes show, site by site.</h3>
-  <p>Site cards and pass highlights below come from the data embedded in this page (— when no data is loaded). Historical incident context is noted separately as a benchmark.</p>
-  <div id="statGrid" class="stats-grid" aria-label="Site statistics">—</div>
+  <p>Site cards and pass highlights below come from the data built into this page. Historical incident context is noted separately as a benchmark.</p>
+  <div id="statGrid" class="stats-grid" aria-label="Site statistics"><!--SSR:statGrid--></div>
   <h4>What the evidence says, in plain words</h4>
-  <div id="plainWords"></div>
+  <div id="plainWords"><!--SSR:plainWords--></div>
  </div>
 </section>
 <section id="how" class="story-section">
@@ -292,9 +332,9 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
      <p>Select a row to load that pass in the 3D explorer. Passes that fail quality checks (water brightness, patch size, patch edge) show Insufficient Data.</p>
   <div class="table-wrap"><table aria-label="Evidence table of satellite passes">
    <thead><tr><th>Date</th><th>Site</th><th>Mean proxy</th><th>vs season (σ)</th><th>Water above threshold</th><th>Cloud</th><th>Verdict</th><th>Checks</th></tr></thead>
-   <tbody id="evidenceBody"><tr><td colspan="8">—</td></tr></tbody>
+   <tbody id="evidenceBody"><!--SSR:evidenceBody--></tbody>
   </table></div>
-     <p class="evidence-note">Click any row to open it in the 3D view above. Operator alerts are mock briefings — nothing is sent.</p>
+     <p class="evidence-note">Click any row to open it in the 3D view above. Operator alerts are mock briefings; nothing is sent.</p>
  </div>
 </section>
 <section id="limits" class="story-section">
@@ -323,10 +363,10 @@ td.verdict-hi{color:var(--red);font-weight:600}td.verdict-mid{color:var(--amber)
 </main>
 <div id="tip" hidden></div>
 <div id="empty" hidden><h1>Al Dhafra Coastal Monitor</h1><p>No data loaded yet. Run <code>export_site.py</code> to build this page with your imagery, or open a <code>bloom_data.json</code> file here.</p><input id="file" type="file" accept=".json"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const EMBEDDED = null /*__BLOOM_DATA__*/;
 const $=s=>document.querySelector(s),NO=-32768,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+document.documentElement.classList.add('js');
 const bin=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
 const i16=b=>new Int16Array(bin(b).buffer);
 const hx=c=>[c>>16&255,c>>8&255,c&255].map(x=>x/255);
@@ -354,27 +394,45 @@ const VIEWS=[['sat','True Color'],['idx','Algae Signal'],['chg','vs. Season']];
  let wire,pinGroup=null,pinIdx=-1,baseZ=null,userZoom=false,gridFrame=null,previewMode=false,morph=null;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---- three.js scene
-const cv=$('#c');let R=null,webglOk=true;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){webglOk=false}
-if(!webglOk){const _fb=document.createElement('div');_fb.style.cssText='position:absolute;inset:0;display:grid;place-content:center;padding:24px;text-align:center;color:var(--mute);font:14px/1.5 Inter,system-ui,sans-serif;z-index:6;background:var(--bg)';_fb.textContent='3D view is not available: this browser does not support WebGL. The pass details, evidence table and satellite image below still work.';(cv.parentNode||document.querySelector('.hero-stage')||document.body).appendChild(_fb)}
-if(R){R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding}
-const S=new THREE.Scene();S.background=new THREE.Color(0x050a0f);S.fog=new THREE.FogExp2(0x050a0f,0.012);
-const cam=new THREE.PerspectiveCamera(40,1,.1,140),O={th:-.45,ph:Math.PI/4,r:19};
-// brighter rig: hemisphere + ambient lift shadows, key + fill directionals model the relief, rim light separates the patch from the dark page
-S.add(new THREE.HemisphereLight(0xcfe6f5,0x0b141e,.85));S.add(new THREE.AmbientLight(0xffffff,.42));
-const sun=new THREE.DirectionalLight(0xffffff,.95);sun.position.set(-6,10,4);S.add(sun);
-const fillLight=new THREE.DirectionalLight(0xbfe0ea,.38);fillLight.position.set(7,4,-5);S.add(fillLight);
-const rimLight=new THREE.DirectionalLight(0xffd9bd,.5);rimLight.position.set(2,3,-9);S.add(rimLight);
-// satellite mode: canvas texture built from the real RGB image blended toward the water mask (deep teal water, sandy land); index modes use vertex colours only
-const mSat=new THREE.MeshStandardMaterial({map:null,emissive:0x10242f,emissiveIntensity:.35,roughness:.85,metalness:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),mIdx=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
-const wireMat=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.03,color:0xdfeaf2,depthWrite:false});
-// hover drop-line: thin vertical from the hovered surface point down to the base grid plane (y=0); shown on water hover only
-const hoverGeo=new THREE.BufferGeometry();hoverGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
-const hoverLine=new THREE.Line(hoverGeo,new THREE.LineBasicMaterial({color:0xf08a4b,transparent:true,opacity:.95}));hoverLine.visible=false;hoverLine.frustumCulled=false;S.add(hoverLine);
+// ---- three.js scene (the library loads after first paint; see loadThree() at the end)
+const cv=$('#c');let R=null,sceneOk=false;
+let S,cam,ray,mp,mSat,mIdx,wireMat,hoverGeo,hoverLine;
+const O={th:-.45,ph:Math.PI/4,r:19};
+const loadEl=$('#loadState'),viewEl=$('#viewState'),tip=$('#tip');
 // recorded plant/intake points used only to place the floating pins (README / bloom_watch.py); no data values change
 const INTAKES={mirfa:{lon:53.447,lat:24.121,label:'Mirfa intake'},shuweihat:{lon:52.568,lat:24.165,label:'Shuweihat intake'},mussafah:{lon:54.485,lat:24.310,label:'Mussafah Stn-2 (Calibration)'}};
-// satellite material: real RGB texture kept, but masked by vertex colours so land reads sandy and water reads deep teal (display only; values unchanged)
-mSat.color.setHex(0xffffff);
+function fail3D(){
+ sceneOk=false;R=null;
+ const dk=$('#explorer-dock');if(dk)dk.style.display='none';
+ if(viewEl){viewEl.hidden=false;viewEl.className='stage-state err';viewEl.textContent='The 3D view could not load on this device. The pass details, numbers and table below still work.'}
+}
+function initThree(){
+ if(typeof THREE==='undefined'){fail3D();return}
+ try{
+  R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;
+  S=new THREE.Scene();S.background=new THREE.Color(0x050a0f);S.fog=new THREE.FogExp2(0x050a0f,0.012);
+  cam=new THREE.PerspectiveCamera(40,1,.1,140);
+  // brighter rig: hemisphere + ambient lift shadows, key + fill directionals model the relief, rim light separates the patch from the dark page
+  S.add(new THREE.HemisphereLight(0xcfe6f5,0x0b141e,.85));S.add(new THREE.AmbientLight(0xffffff,.42));
+  const sun=new THREE.DirectionalLight(0xffffff,.95);sun.position.set(-6,10,4);S.add(sun);
+  const fillLight=new THREE.DirectionalLight(0xbfe0ea,.38);fillLight.position.set(7,4,-5);S.add(fillLight);
+  const rimLight=new THREE.DirectionalLight(0xffd9bd,.5);rimLight.position.set(2,3,-9);S.add(rimLight);
+  // satellite mode: canvas texture built from the real RGB image blended toward the water mask (deep teal water, sandy land); index modes use vertex colours only
+  mSat=new THREE.MeshStandardMaterial({map:null,emissive:0x10242f,emissiveIntensity:.35,roughness:.85,metalness:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  mIdx=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1});
+  wireMat=new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.03,color:0xdfeaf2,depthWrite:false});
+  // hover drop-line: thin vertical from the hovered surface point down to the base grid plane (y=0); shown on water hover only
+  hoverGeo=new THREE.BufferGeometry();hoverGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
+  hoverLine=new THREE.Line(hoverGeo,new THREE.LineBasicMaterial({color:0xf08a4b,transparent:true,opacity:.95}));hoverLine.visible=false;hoverLine.frustumCulled=false;S.add(hoverLine);
+  mSat.color.setHex(0xffffff);
+  ray=new THREE.Raycaster();mp=new THREE.Vector2();
+  sceneOk=true;
+  size();place();
+  if(D&&site&&pass){buildMesh();fill();texture();rise();if(viewEl)viewEl.hidden=true;if(!docked)initDock()}
+  else if(previewMode){buildGridFrame();previewWave();if(viewEl)viewEl.hidden=true}
+ }catch(err){fail3D()}
+}
 function satWaterTint(i,v){ // v = NDCI; display tint only, values unchanged
  if(v==null||isNaN(v))return hx(0x17637a);
  const t=clamp((v+0.08)/0.30,0,1); // -0.08..0.22 maps across the teal range
@@ -442,7 +500,7 @@ function buildGridFrame(){ // thin coordinate grid + border frame under the wate
 function fitR(){if(!site)return 19;const rad=Math.hypot(10,10*site.h/site.w)/2,vF=cam.fov*Math.PI/180,hF=2*Math.atan(Math.tan(vF/2)*cam.aspect);return rad/Math.sin(Math.min(vF,hF)/2)*1.02}
 function place(){cam.position.set(O.r*Math.sin(O.ph)*Math.sin(O.th),O.r*Math.cos(O.ph),O.r*Math.sin(O.ph)*Math.cos(O.th));cam.lookAt(0,0.2,0)} // centered in the right hero column
 function size(){if(!R)return;const w=cv.clientWidth||innerWidth,h=cv.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(site&&!userZoom){O.r=fitR();place()}}
-addEventListener('resize',size);size();place();
+addEventListener('resize',size);
 // gentle water shimmer: tiny sine offset on water vertices only, added on top of baseZ (data heights/ex scale unchanged)
 function applyWave(t){if(!geo||!baseZ)return;const p=geo.attributes.position.array,hasC=!!(pass&&pass._c);for(let i=0;i<baseZ.length;i++){const isWater=hasC?!!pass._c[i]:true;p[i*3+2]=baseZ[i]+(isWater&&!previewMode?0.010*Math.sin(p[i*3]*2.1+t*1.6)+0.008*Math.sin(p[i*3+1]*2.7-t*1.2):(isWater?0.018*Math.sin(p[i*3]*1.6+t*1.25)+0.014*Math.cos(p[i*3+1]*1.9-t):0))}geo.attributes.position.needsUpdate=true}
 (function loop(now){requestAnimationFrame(loop);if(!R)return;if(mesh&&!reduce&&baseZ)applyWave((now||0)*.001);try{R.render(S,cam)}catch(e){}})();
@@ -543,7 +601,7 @@ function texture(){
 }
 function siteKey(s){const id=(s&&s.id)||'';if(/mirfa/i.test(id)||/mirfa/i.test(s&&s.name||''))return'mirfa';if(/shuweihat/i.test(id)||/shuweihat/i.test(s&&s.name||''))return'shuweihat';if(/mussafah/i.test(id)||/mussafah/i.test(s&&s.name||''))return'mussafah';return null}
 function siteRole(s){const k=siteKey(s);return k==='mussafah'?'Calibration Site · Known Bloom Channel':k?'Al Dhafra · Desalination Intake':''}
-function histLabel(p){return !p||!p.date?'—':(p.date<'2026-01-01'?'Historical backtest':'Current window')}
+function histLabel(p){return !p||!p.date?'':(p.date<'2026-01-01'?'Historical backtest':'Current window')}
 function buildPin(){
  const key=siteKey(site);if(!key||pinIdx!==null&&pinGroup&&(site._pinKey===key))return;
  if(pinGroup){S.remove(pinGroup);pinGroup=null;pinIdx=-1}
@@ -575,10 +633,11 @@ function buildPin(){
 // ---- selection and panel
 function select(sid,pi,keepMesh){
  const ns=D.sites.find(s=>s.id===sid);
- if(ns!==site){site=ns;site._m=site._m||i16(site.median);buildMesh()}
+ if(ns!==site){site=ns;site._m=site._m||i16(site.median);if(sceneOk)buildMesh()}
  pass=site.passes[pi==null?site.passes.length-1:pi];window._curPass=pass;
  pass._n=pass._n||i16(pass.ndci);pass._c=pass._c||bin(pass.cls);
- fill();texture();rise();panel();
+ if(sceneOk){fill();texture();rise();if(viewEl)viewEl.hidden=true}
+ panel();
 }
 function assess(p){
  const s=p.sigma,r=p.reasons;
@@ -603,7 +662,7 @@ function panel(){
  $('#checks').innerHTML=Object.keys(CHK).map(k=>`<li class="${pass.flags[k]?'fail':'ok'}"><b>${pass.flags[k]?'Failed':'Passed'}</b><span>${CHK[k][0]}${pass.flags[k]?': '+CHK[k][1]:''}</span></li>`).join('');
  $('#alert').textContent=`To: plant operations duty engineer (example)\nSubject: ${a}, ${site.name}, satellite pass ${pass.date}\n\n${fmtHot(pass)} of clear water is above the chlorophyll-proxy threshold. ${b}\n\nSuggested action: ${act}\n\nThis is a satellite screening signal, not a confirmed bloom.`;
  const _cs=$('#copyBriefingStatus');if(_cs)_cs.textContent='';
- // compact live readout in the hero (same pass values, — placeholders before data loads)
+ // compact live readout in the hero (same pass values; build-time values are in the HTML before this runs)
  const lw=$('#liveWhen'),lv=$('#liveVerdict'),lsi=$('#liveSite');
  if(lw)lw.textContent=pass.date;
  if(lsi)lsi.textContent=site.name;
@@ -617,31 +676,31 @@ function panel(){
  if(_nv){_nv.className='ns-badge '+k;_nv.textContent=a}
  story();
 }
-// ---- Step 2 story: stats, plain words, evidence table (all values from D / BLOOM_DATA, — when null)
-function fmtMean(p){return p.mean==null?'—':p.mean.toFixed(3)}
-function fmtSigma(p){return p.sigma==null?'—':(p.sigma>=0?'+':'')+p.sigma.toFixed(1)+'σ'}
-function fmtHot(p){return p.hot_share==null?'—':(p.hot_share*100).toFixed(0)+'%'}
-function fmtCloud(p){return p.cloud==null?'—':p.cloud+'%'}
+// ---- Step 2 story: stats, plain words, evidence table (all values from D / BLOOM_DATA; 'n/a' when a value is null)
+function fmtMean(p){return p.mean==null?'n/a':p.mean.toFixed(3)}
+function fmtSigma(p){return p.sigma==null?'n/a':(p.sigma>=0?'+':'')+p.sigma.toFixed(1)+'σ'}
+function fmtHot(p){return p.hot_share==null?'n/a':(p.hot_share*100).toFixed(0)+'%'}
+function fmtCloud(p){return p.cloud==null?'n/a':p.cloud+'%'}
 function checkLabels(p){return p.reasons&&p.reasons.length?p.reasons.map(k=>CHK[k]?CHK[k][0]:k).join(', '):'All passed'}
 function story(){
  const g=$('#statGrid'),w=$('#plainWords'),tb=$('#evidenceBody'),ps=$('#problemStats');
- if(!D||!D.sites||!D.sites.length){if(g)g.textContent='—';if(w)w.innerHTML='<p class="note">—</p>';if(tb)tb.innerHTML='<tr><td colspan="8">—</td></tr>';if(ps)ps.textContent='—';return}
+ if(!D||!D.sites||!D.sites.length)return
  // big-number stat blocks: one per site-season, latest pass + season swing
  if(g)g.innerHTML=D.sites.map(s=>{
   const lp=s.passes[s.passes.length-1],a=assess(lp);
-  return `<div class="stat"><b>${lp?fmtHot(lp):'—'} <small style="font-size:14px;color:var(--mute);font-family:Inter,sans-serif">elevated water</small></b><span><span class="stat-role">${siteRole(s)}</span> · ${s.name} · latest pass ${lp?lp.date:'—'} · verdict ${a[0]} · mean ${lp?fmtMean(lp):'—'} (${fmtSigma(lp||{})}) · normal swing ${s.noise_floor==null?'—':(+s.noise_floor).toFixed(3)}</span></div>`}).join('');
+  return `<div class="stat"><b>${lp?fmtHot(lp):'n/a'} <small style="font-size:14px;color:var(--mute);font-family:Inter,sans-serif">elevated water</small></b><span><span class="stat-role">${siteRole(s)}</span> · ${s.name} · latest pass ${lp?lp.date:'n/a'} · verdict ${a[0]} · mean ${lp?fmtMean(lp):'n/a'} (${fmtSigma(lp||{})}) · normal swing ${s.noise_floor==null?'n/a':(+s.noise_floor).toFixed(3)}</span></div>`}).join('');
  // plain-words callouts: highest-sigma pass per site, honest wording
  if(w){const _summary='<p class="note">A flagged pass is a screening signal, not a confirmed bloom.</p><div class="callout"><p><strong>Calibration benchmark (external reference):</strong> in the 2022 and 2024 seasons, the open intakes at Mirfa and Shuweihat show no confirmed bloom events. The same screening code finds a steady, low-turbidity pigment signal (+2.0σ to +2.1σ) in Mussafah South Channel, where EAD recorded 12 of its 14 algal bloom incidents in 2022.</p></div>';
  w.innerHTML=_summary+D.sites.map(s=>{
   const cand=s.passes.filter(p=>p.sigma!=null).sort((x,y)=>y.sigma-x.sigma)[0]||s.passes[s.passes.length-1];
-  if(!cand)return `<div class="callout"><p><strong>${s.name}:</strong> — no readable pass.</p></div>`;
+  if(!cand)return `<div class="callout"><p><strong>${s.name}:</strong> no readable pass.</p></div>`;
   const a=assess(cand);
   return `<div class="callout"><p><strong>${s.name}:</strong> strongest pass ${cand.date} reads ${a[0].toLowerCase()} (${fmtSigma(cand)}). ${a[1]}</p></div>`}).join('')}
  if(ps)ps.textContent=D.sites.map(s=>s.name+' · '+s.passes.length+' passes · '+s.start+' to '+s.end).join(' · ');
  // evidence table: every pass, row click loads it in the hero
  if(tb)tb.innerHTML=D.sites.flatMap(s=>s.passes.map(p=>{
   const a=assess(p),pi=s.passes.indexOf(p),sel=(s===site&&p===pass)?' sel':'';
-  return `<tr data-s="${s.id}" data-i="${pi}" class="${sel}"><td>${p.date}</td><td>${s.name}</td><td>${fmtMean(p)}</td><td>${fmtSigma(p)}</td><td>${fmtHot(p)}</td><td>${fmtCloud(p)}</td><td class="verdict-${a[2]}">${a[0]}</td><td>${p.reasons&&p.reasons.length?'Insufficient Data — '+checkLabels(p):'Passed'}</td></tr>`}).join(''))||'<tr><td colspan="8">—</td></tr>';
+  return `<tr data-s="${s.id}" data-i="${pi}" class="${sel}"><td>${p.date}</td><td>${s.name}</td><td>${fmtMean(p)}</td><td>${fmtSigma(p)}</td><td>${fmtHot(p)}</td><td>${fmtCloud(p)}</td><td class="verdict-${a[2]}">${a[0]}</td><td>${p.reasons&&p.reasons.length?'Insufficient Data: '+checkLabels(p):'Passed'}</td></tr>`}).join(''))||'';
 }
 document.addEventListener('click',e=>{const r=e.target.closest('#evidenceBody tr[data-s]');if(r&&D){select(r.dataset.s,+r.dataset.i);document.getElementById('explorer-details').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
 // copy briefing: copy the mock operator alert text (#alert) to the clipboard, with a brief Copied confirmation
@@ -649,24 +708,54 @@ document.addEventListener('click',e=>{const r=e.target.closest('#evidenceBody tr
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;
  if(b.dataset.s)select(b.dataset.s);
  else if(b.dataset.i!=null)select(site.id,+b.dataset.i);
- else if(b.dataset.v){view=b.dataset.v;fill();texture();rise();panel()}});
+ else if(b.dataset.v){view=b.dataset.v;if(sceneOk){fill();texture();rise()}panel()}});
 addEventListener('keydown',e=>{if(e.target&&e.target.matches&&e.target.matches('input,textarea,select'))return;if(!D||!/Arrow(Left|Right)/.test(e.key))return;
  const i=site.passes.indexOf(pass)+(e.key==='ArrowRight'?1:-1);if(i>=0&&i<site.passes.length)select(site.id,i)});
 $('#ex').addEventListener('input',e=>{ex=+e.target.value;if(mesh)heights(1)});
 // camera presets: compact buttons in the control bar (3D View / Top-Down / Reset)
-function setCam(kind){O.th=kind==='top'?0:-.45;O.ph=kind==='top'?.16:Math.PI/4;userZoom=false;O.r=fitR();place()}
+function setCam(kind){if(!sceneOk)return;O.th=kind==='top'?0:-.45;O.ph=kind==='top'?.16:Math.PI/4;userZoom=false;O.r=fitR();place()}
 document.querySelectorAll('#camPresets button').forEach(b=>b.addEventListener('click',()=>setCam(b.dataset.cam)));
 // keep --nav-h in sync with the sticky top bar so section scroll targets never clip under a wrapped nav
-function syncNavH(){const n=document.getElementById('topnav');if(n)document.documentElement.style.setProperty('--nav-h',Math.max(104,n.offsetHeight)+'px')}
-syncNavH();addEventListener('resize',syncNavH)
+function syncNavH(){const n=document.getElementById('topnav');if(n)document.documentElement.style.setProperty('--nav-h',Math.max(40,n.offsetHeight)+'px')}
+syncNavH();addEventListener('resize',syncNavH);addEventListener('load',syncNavH);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncNavH);
+{const nt=$('#navToggle'),tn=$('#topnav');if(nt&&tn){
+ const closeMenu=()=>{if(tn.classList.contains('menu-open')){tn.classList.remove('menu-open');nt.setAttribute('aria-expanded','false');syncNavH()}};
+ nt.addEventListener('click',()=>{const open=tn.classList.toggle('menu-open');nt.setAttribute('aria-expanded',open?'true':'false');syncNavH()});
+ tn.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeMenu));
+ addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+ document.addEventListener('click',e=>{if(!tn.contains(e.target))closeMenu()});
+}}
 
-// ---- orbit and hover
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';$('#tip').hidden=true;hoverLine.visible=false});
-addEventListener('pointerup',()=>{drag=null;cv.style.cursor='grab'});
-cv.addEventListener('wheel',e=>{e.preventDefault();userZoom=true;O.r=clamp(O.r*(1+e.deltaY*.001),5,34);place()},{passive:false});
-const ray=new THREE.Raycaster(),mp=new THREE.Vector2(),tip=$('#tip');
+// ---- orbit, pinch zoom and hover (mouse drag, one-finger drag and two-finger pinch)
+const pointers=new Map();let pinch=null;
+function endPointer(e){
+ pointers.delete(e.pointerId);
+ if(pointers.size<2)pinch=null;
+ if(pointers.size===1){const p=pointers.values().next().value;drag={x:p.x,y:p.y}}
+ else if(pointers.size===0){drag=null;cv.style.cursor='grab'}
+}
+cv.addEventListener('pointerdown',e=>{
+ if(!sceneOk)return;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ try{cv.setPointerCapture(e.pointerId)}catch(x){}
+ cv.style.cursor='grabbing';tip.hidden=true;hoverLine.visible=false;
+ if(pointers.size===1)drag={x:e.clientX,y:e.clientY};
+ else if(pointers.size===2){drag=null;const ps=[...pointers.values()];pinch={dist:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),r:O.r}}
+});
+cv.addEventListener('pointerup',endPointer);
+cv.addEventListener('pointercancel',endPointer);
+addEventListener('pointerup',e=>{if(pointers.has(e.pointerId))endPointer(e)});
+cv.addEventListener('wheel',e=>{if(!sceneOk)return;e.preventDefault();userZoom=true;O.r=clamp(O.r*(1+e.deltaY*.001),5,34);place()},{passive:false});
 cv.addEventListener('pointermove',e=>{
- if(drag){O.th-=(e.clientX-drag.x)*.006;O.ph=clamp(O.ph-(e.clientY-drag.y)*.005,.15,1.5);drag={x:e.clientX,y:e.clientY};place();return}
+ if(!sceneOk)return;
+ if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pinch&&pointers.size>=2){
+  const ps=[...pointers.values()],d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);
+  if(pinch.dist>0&&d>0){userZoom=true;O.r=clamp(pinch.r*pinch.dist/d,5,34);place()}
+  return;
+ }
+ if(drag&&pointers.size===1){O.th-=(e.clientX-drag.x)*.006;O.ph=clamp(O.ph-(e.clientY-drag.y)*.005,.15,1.5);drag={x:e.clientX,y:e.clientY};place();return}
+ if(e.pointerType&&e.pointerType!=='mouse')return;
  if(!mesh||!site||!pass)return;const r=cv.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mp,cam);
  const hit=ray.intersectObject(mesh)[0];if(!hit){tip.hidden=true;hoverLine.visible=false;return}
  const col=Math.min(site.w-1,Math.floor(hit.uv.x*site.w)),row=Math.min(site.h-1,Math.floor((1-hit.uv.y)*site.h)),i=row*site.w+col;
@@ -687,8 +776,8 @@ cv.addEventListener('pointerleave',()=>{tip.hidden=true;hoverLine.visible=false}
 // ---- start
 // ---- Live 3D explorer dock: move the same canvas + control bar into the pass-details dock when it nears the viewport, and back to the hero when scrolled away (one renderer, one scene, no second canvas)
 let docked=false,heroStageEl,heroCtrlEl,dockStageEl,dockCtrlEl,io=null,heroCtrlHome=null,dockBound=false,dockTick=false;
-function refreshRenderer(){size();if(site){if(!userZoom)O.r=fitR();place()}requestAnimationFrame(()=>{size();if(site){if(!userZoom)O.r=fitR();place()}})}
-function setDock(on){if(on===docked||!heroStageEl||!dockStageEl)return;docked=on;
+function refreshRenderer(){if(!sceneOk)return;size();if(site){if(!userZoom)O.r=fitR();place()}requestAnimationFrame(()=>{if(!sceneOk)return;size();if(site){if(!userZoom)O.r=fitR();place()}})}
+function setDock(on){if(on===docked||!heroStageEl||!dockStageEl||!sceneOk)return;docked=on;
  drag=null;const _dt=$('#tip');if(_dt)_dt.hidden=true;hoverLine.visible=false;
  if(on){
   if(heroCtrlHome)heroCtrlHome.style.minHeight=heroCtrlHome.offsetHeight+'px';
@@ -708,12 +797,42 @@ function initDock(){if(dockBound)return;heroStageEl=$('.hero-stage');heroCtrlEl=
  if(!heroStageEl||!dockStageEl||!heroCtrlEl||!dockCtrlEl)return;dockBound=true;
  if('IntersectionObserver'in window){io=new IntersectionObserver(()=>checkDock(),{rootMargin:'0px',threshold:0});io.observe(dockStageEl);const sec=$('#explorer-details');if(sec)io.observe(sec);}
  addEventListener('scroll',onScrollDock,{passive:true});addEventListener('resize',onScrollDock);checkDock();}
-function start(d){D=d;previewMode=false;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=true;view='sat';const _cur=D.sites.find(s=>s.passes&&s.passes.length&&s.passes[s.passes.length-1].date>='2026-01-01');select((_cur||D.sites[0]).id);if(!docked)initDock()}
-if(EMBEDDED&&EMBEDDED.sites&&EMBEDDED.sites.length)start(EMBEDDED);
-else{previewMode=true;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=false;story();if(!mesh){buildGridFrame();previewWave()}initDock()}
+function showDataError(msg){
+ if(loadEl){loadEl.textContent=msg;loadEl.className='load-state err';loadEl.hidden=false}
+ const pb=$('#previewBadge');if(pb)pb.hidden=false;
+}
+function start(d){
+ D=d;previewMode=false;$('#empty').hidden=true;const pb=$('#previewBadge');if(pb)pb.hidden=true;view='sat';
+ try{
+  const _cur=D.sites.find(s=>s.passes&&s.passes.length&&s.passes[s.passes.length-1].date>='2026-01-01');
+  select((_cur||D.sites[0]).id);
+  if(loadEl)loadEl.hidden=true;
+  if(!docked)initDock();
+ }catch(err){showDataError('The data could not be loaded. Reload the page, or open a bloom_data.json file.')}
+}
+if(EMBEDDED&&EMBEDDED.sites&&EMBEDDED.sites.length){
+ if(loadEl){loadEl.textContent='Loading...';loadEl.hidden=false}
+ // let the browser paint the numbers and the Loading... pill before decoding the grids
+ requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>start(EMBEDDED),0)));
+}else{
+ previewMode=true;const pb=$('#previewBadge');if(pb)pb.hidden=false;
+ if(loadEl){loadEl.className='load-state err';loadEl.textContent='No data is loaded in this page. Run export_site.py or open a bloom_data.json file.';loadEl.hidden=false}
+ if(viewEl)viewEl.textContent='No data loaded. Open a bloom_data.json file to view passes.';
+ story();initDock();
+}
 async function loadFile(file){try{const d=JSON.parse(await file.text());if(d&&d.sites&&d.sites.length)start(d);else alert('That file is not an Al Dhafra Coastal Monitor data file.')}catch(x){alert('That file is not an Al Dhafra Coastal Monitor data file.')}}
 $('#file').addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0])});
 const _fp=$('#filePreview');if(_fp)_fp.addEventListener('change',e=>{if(e.target.files[0])loadFile(e.target.files[0])});
+// three.js is loaded after first paint so the numbers and layout appear quickly on a phone
+(function loadThree(){
+ if(window.THREE){try{initThree()}catch(e){fail3D()}return}
+ const s=document.createElement('script');
+ s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+ s.async=true;
+ s.onload=()=>{try{initThree()}catch(e){fail3D()}};
+ s.onerror=()=>fail3D();
+ document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
